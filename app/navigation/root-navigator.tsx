@@ -202,6 +202,7 @@ import {
   RootStackParamList,
 } from "./stack-param-lists"
 import { useBottomTabBarStyle } from "./bottom-tab-bar-style"
+import { renderTabBarButton } from "./tab-bar-button"
 import { TAB_ICON_BOX, TabBarIcon } from "./tab-bar-icon"
 import { renderTabBarLabel } from "./tab-bar-label"
 import { useResumeCompletedMigration } from "@app/screens/account-migration/hooks/use-resume-completed-migration"
@@ -1420,6 +1421,7 @@ export const PrimaryNavigator = () => {
           tabBarStyle,
           tabBarIconStyle: tabBarIconStyles.box,
           tabBarLabel: renderTabBarLabel,
+          tabBarButton: renderTabBarButton,
           tabBarHideOnKeyboard: true,
         }}
       >
