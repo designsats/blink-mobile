@@ -293,6 +293,9 @@ type GaloyIconProps = {
   opacity?: number
   containerSize?: number
   weight?: IconWeight
+  /** Line width of a custom SVG glyph, in its viewBox units: paths without their own
+   *  stroke-width inherit it. Phosphor icons use `weight`. */
+  strokeWidth?: number
 } & IconSizeProps
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
@@ -328,6 +331,7 @@ export const GaloyIcon = ({
   opacity,
   containerSize,
   weight = "regular",
+  strokeWidth,
 }: GaloyIconProps) => {
   const {
     theme: { colors },
@@ -393,6 +397,7 @@ export const GaloyIcon = ({
           width={resolvedSize}
           height={resolvedSize}
           color={resolvedColor}
+          strokeWidth={strokeWidth}
           testID={`icon-${name}`}
         />
       </View>
@@ -408,6 +413,7 @@ export const GaloyIcon = ({
       width={width || resolvedSize}
       height={height || resolvedSize}
       color={resolvedColor}
+      strokeWidth={strokeWidth}
       style={style}
       testID={`icon-${name}`}
     />

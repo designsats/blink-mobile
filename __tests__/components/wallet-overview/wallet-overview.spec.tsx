@@ -140,7 +140,7 @@ const renderOverview = (options: RenderOptions = {}) => render(overviewTree(opti
 /** The balance row is the nearest ancestor that sets a minimum height. */
 const balanceRowOf = (node: ReactTestInstance): ReactTestInstance => {
   let row = node.parent
-  while (row && StyleSheet.flatten(row.props.style)?.minHeight === undefined) {
+  while (row && StyleSheet.flatten(row.props.style)?.paddingVertical === undefined) {
     row = row.parent
   }
   if (!row) throw new Error("no balance row above this node")
@@ -308,27 +308,28 @@ describe("WalletOverview", () => {
       ]
 
       expect(loadingRows).toHaveLength(2)
-      ;[...loadingRows, ...loadedRows].forEach(({ minHeight, height, maxHeight }) => {
-        expect({ minHeight, height, maxHeight }).toEqual({
-          minHeight: expect.any(Number),
-          height: undefined,
-          maxHeight: undefined,
-        })
-      })
+      ;[...loadingRows, ...loadedRows].forEach(
+        ({ paddingVertical, minHeight, height, maxHeight }) => {
+          expect({ paddingVertical, minHeight, height, maxHeight }).toEqual({
+            paddingVertical: 20,
+            minHeight: undefined,
+            height: undefined,
+            maxHeight: undefined,
+          })
+        },
+      )
     })
 
-    it("sizes the skeleton to the row's minimum height, so the rows do not jump on load", async () => {
+    it("sizes the skeleton to the currency pill's height, so the rows do not jump on load", async () => {
       const { getAllByTestId } = renderOverview({ loading: true })
       await flushEffects()
 
       getAllByTestId("balance-skeleton").forEach((skeleton) => {
-        const { minHeight } = StyleSheet.flatten(balanceRowOf(skeleton).props.style)
         const { height, marginTop, marginBottom, marginVertical, margin } =
           StyleSheet.flatten(skeleton.props.style)
 
-        expect(within(skeleton).UNSAFE_getByType(ContentLoader).props.height).toBe(
-          minHeight,
-        )
+        // The medium currency pill is 30dp tall.
+        expect(within(skeleton).UNSAFE_getByType(ContentLoader).props.height).toBe(30)
         expect({ height, marginTop, marginBottom, marginVertical, margin }).toEqual({
           height: undefined,
           marginTop: undefined,

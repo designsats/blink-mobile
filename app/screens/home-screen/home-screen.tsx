@@ -26,7 +26,7 @@ import {
   usePendingReceiveAmount,
   useTotalBalance,
 } from "@app/components/balance-header"
-import { CARD, toUsdMoneyAmount } from "@app/types/amounts"
+import { CARD, toBtcMoneyAmount, toUsdMoneyAmount } from "@app/types/amounts"
 import { StableTokenConvertToBtcModal } from "@app/screens/conversion-flow/stable-token-convert-to-btc-modal"
 import { TrialAccountLimitsModal } from "@app/components/upgrade-account-modal"
 import SlideUpHandle from "@app/components/slide-up-handle"
@@ -94,6 +94,7 @@ import {
   useAutoShowUpgradeModal,
   useCardBalance,
   useCardData,
+  useDisplayCurrency,
 } from "@app/hooks"
 import {
   AccountLevel,
@@ -125,9 +126,11 @@ const HEADER_ICON_SIZE = 20
 const HEADER_ICON_CONTAINER = 32
 const HEADER_ICON_TOUCH_PADDING = 13
 
-/** Receive, Scan and Send: a 34dp icon in a 50dp circle. */
-const ACTION_BUTTON_SIZE = 50
+/** Receive, Scan and Send: a 34dp icon in a 54dp circle. */
+const ACTION_BUTTON_SIZE = 54
 const ACTION_ICON_SIZE = 34
+/** The Scan glyph's 1.5dp line at 34dp, in its 16-unit viewBox (Figma 29070:48392). */
+const SCAN_ICON_STROKE_WIDTH = 0.7
 
 gql`
   query homeAuthed {
@@ -405,11 +408,13 @@ export const HomeScreen: React.FC = () => {
     })
   }
 
-  const {
-    formattedBalance,
-    satsBalance,
-    isLoading: balanceConversionLoading,
-  } = useTotalBalance(accountBalances)
+  const { satsBalance, isLoading: balanceConversionLoading } =
+    useTotalBalance(accountBalances)
+  /** The total reads in sats, whatever the display currency. */
+  const { formatMoneyAmount } = useDisplayCurrency()
+  const formattedBalance = formatMoneyAmount({
+    moneyAmount: toBtcMoneyAmount(satsBalance),
+  })
 
   const loading = queryLoading || balanceConversionLoading
   const isTotalBalanceLoading = loading || isCardUnknown || isCardBalanceUnknown
@@ -1096,6 +1101,7 @@ export const HomeScreen: React.FC = () => {
                     backgroundColor={isScan ? scanBackground : colors.surfaceInteractive}
                     color={isScan ? scanIconColor : undefined}
                     iconContainerStyle={isScan && styles.scanButton}
+                    strokeWidth={isScan ? SCAN_ICON_STROKE_WIDTH : undefined}
                     labelStyle={styles.actionLabel}
                     onPress={() => onMenuClick(item.target)}
                   />
@@ -1166,7 +1172,7 @@ const useStyles = makeStyles(({ colors }) => ({
     rowGap: 20,
   },
   accountsAndActions: {
-    rowGap: 10,
+    rowGap: 14,
   },
   myAccounts: {
     rowGap: 8,

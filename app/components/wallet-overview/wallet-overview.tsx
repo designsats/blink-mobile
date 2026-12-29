@@ -32,15 +32,16 @@ import { NotificationBadge } from "@app/components/notification-badge"
 import { RootStackParamList } from "@app/navigation/stack-param-lists"
 import { CurrencyPill, useEqualPillWidth } from "../atomic/currency-pill"
 
-/** The skeleton fills the row exactly, so the balances replace it without moving the list. */
-const BALANCE_ROW_HEIGHT = 58
+/** The skeleton matches the currency pill's height, so the balances replace it without
+ *  moving the list. */
+const BALANCE_ROW_CONTENT_HEIGHT = 30
 
 const Loader = () => {
   const styles = useStyles()
   return (
     <View style={styles.loaderContainer} testID="balance-skeleton">
       <ContentLoader
-        height={BALANCE_ROW_HEIGHT}
+        height={BALANCE_ROW_CONTENT_HEIGHT}
         width={"60%"}
         speed={1.2}
         backgroundColor={styles.loaderBackground.color}
@@ -345,8 +346,8 @@ const useStyles = makeStyles(({ colors }) => ({
     justifyContent: "space-between",
     alignItems: "center",
     columnGap: 20,
-    minHeight: BALANCE_ROW_HEIGHT,
     paddingHorizontal: 14,
+    paddingVertical: 20,
   },
   separator: {
     height: 1,
@@ -373,7 +374,7 @@ const useStyles = makeStyles(({ colors }) => ({
     textAlign: "right",
   },
   balanceText: {
-    fontSize: 15,
+    fontSize: 16,
     lineHeight: 22,
     textAlign: "right",
   },

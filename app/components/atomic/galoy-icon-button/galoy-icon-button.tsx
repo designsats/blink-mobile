@@ -40,6 +40,8 @@ export type GaloyIconButtonProps = {
   iconContainerStyle?: StyleProp<ViewStyle>
   /** Extra style on the label under the icon. */
   labelStyle?: StyleProp<TextStyle>
+  /** Line width of a custom SVG glyph, in its viewBox units. Phosphor icons use `weight`. */
+  strokeWidth?: number
 }
 
 const sizeMapping = {
@@ -82,6 +84,7 @@ export const GaloyIconButton = ({
   touchPadding,
   iconContainerStyle,
   labelStyle,
+  strokeWidth,
   ...remainingProps
 }: GaloyIconButtonProps & PressableProps) => {
   const {
@@ -177,6 +180,7 @@ export const GaloyIconButton = ({
                 containerSize={isNumericSize ? size : undefined}
                 weight={weight}
                 style={iconContainerStyle}
+                strokeWidth={strokeWidth}
                 {...resolvedProps}
               />
             )}
