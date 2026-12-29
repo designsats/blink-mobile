@@ -26,6 +26,13 @@ import { toNumber } from "@app/utils/helper"
 import { sparkTokenIdentifier } from "../config"
 import { recordErrorOnce } from "../logging"
 
+import {
+  bitcoinTxIdOf,
+  lightningInvoiceOf,
+  paymentHashOf,
+  preimageOf,
+} from "./payment-ids"
+
 const reportUnhandledEnum = <T>(scope: string, unhandled: unknown, fallback: T): T => {
   recordAppError(
     new Error(`transaction-mapper.${scope}: unhandled SDK value ${String(unhandled)}`),
@@ -261,6 +268,10 @@ export const mapSelfCustodialTransaction = (payment: Payment): NormalizedTransac
       currency,
     ),
     sourceAccountType: AccountType.SelfCustodial,
+    paymentHash: paymentHashOf(payment.details),
+    preimage: preimageOf(payment.details),
+    invoice: lightningInvoiceOf(payment.details),
+    onchainTxId: bitcoinTxIdOf(payment.details),
   }
 }
 
