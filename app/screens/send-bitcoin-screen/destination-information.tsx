@@ -3,6 +3,7 @@ import { View } from "react-native"
 
 import { GaloyErrorBox } from "@app/components/atomic/galoy-error-box"
 import { ModalTooltip } from "@app/components/modal-tooltip/modal-tooltip"
+import { Network } from "@app/graphql/generated"
 import { useAppConfig } from "@app/hooks"
 import { useI18nContext } from "@app/i18n/i18n-react"
 import { TranslationFunctions } from "@app/i18n/i18n-types"
@@ -14,6 +15,12 @@ import {
   InvalidDestinationReason,
 } from "./payment-destination/index.types"
 import { DestinationState, SendBitcoinDestinationState } from "./send-bitcoin-reducer"
+
+/** What the wrong-network message calls the wallet's network: any network but mainnet is
+ *  one a wallet only uses for testing. Unknown only before the network loads, and no code
+ *  is parsed until it has. */
+const walletNetworkLabel = (bitcoinNetwork: Network | null | undefined) =>
+  bitcoinNetwork && bitcoinNetwork !== Network.Mainnet ? "testnet" : "mainnet"
 
 const createToLnAddress = (lnDomain: string) => {
   return (handle: string) => {
@@ -29,9 +36,9 @@ const createToLnAddress = (lnDomain: string) => {
 export const invalidDestinationInformation = (
   invalidDestination: InvalidDestination,
   translate: TranslationFunctions,
-  bankDetails: { bankName: string; lnDomain: string },
+  bankDetails: { bankName: string; lnDomain: string; bitcoinNetwork?: Network | null },
 ): { error: string; adviceTooltip?: { text: string } } | undefined => {
-  const { bankName, lnDomain } = bankDetails
+  const { bankName, lnDomain, bitcoinNetwork } = bankDetails
   const toLnAddress = createToLnAddress(lnDomain)
 
   switch (invalidDestination.invalidReason) {
@@ -41,7 +48,9 @@ export const invalidDestinationInformation = (
       }
     case InvalidDestinationReason.WrongNetwork:
       return {
-        error: translate.SendBitcoinDestinationScreen.wrongNetwork(),
+        error: translate.SendBitcoinDestinationScreen.wrongNetwork({
+          network: walletNetworkLabel(bitcoinNetwork),
+        }),
       }
     case InvalidDestinationReason.InvalidAmount:
       return {
@@ -120,7 +129,7 @@ export const invalidDestinationInformation = (
 const destinationStateToInformation = (
   sendBitcoinReducerState: SendBitcoinDestinationState,
   translate: TranslationFunctions,
-  bankDetails: { bankName: string; lnDomain: string },
+  bankDetails: { bankName: string; lnDomain: string; bitcoinNetwork?: Network | null },
 ): {
   error?: string
   warning?: string
@@ -177,14 +186,17 @@ const destinationStateToInformation = (
 
 export const DestinationInformation = ({
   destinationState,
+  bitcoinNetwork,
 }: {
   destinationState: SendBitcoinDestinationState
+  /** The wallet's network, named when a destination is for another one. */
+  bitcoinNetwork?: Network | null
 }) => {
   const { LL } = useI18nContext()
   const { appConfig } = useAppConfig()
   const styles = useStyles()
   const { lnAddressHostname, name } = appConfig.galoyInstance
-  const bankDetails = { lnDomain: lnAddressHostname, bankName: name }
+  const bankDetails = { lnDomain: lnAddressHostname, bankName: name, bitcoinNetwork }
   const information = destinationStateToInformation(destinationState, LL, bankDetails)
 
   return (
