@@ -94,12 +94,16 @@ const unavailableLabelFor = (
   return LL.StablesatsRestriction.walletLabel()
 }
 
+const DIVIDER_HEIGHT = 1
+
 type Props = {
   loading: boolean
   onGatedTap?: () => void
   accounts?: readonly AccountBalance[]
   showBtcNotification?: boolean
   showUsdNotification?: boolean
+  /** Drawn centred on the divider between the Bitcoin and Dollar rows, over both. */
+  dividerAccessory?: React.ReactNode
 }
 
 const WalletOverview: React.FC<Props> = ({
@@ -108,6 +112,7 @@ const WalletOverview: React.FC<Props> = ({
   accounts,
   showBtcNotification = false,
   showUsdNotification = false,
+  dividerAccessory,
 }) => {
   const {
     isGated: isDollarBalanceGated,
@@ -180,6 +185,8 @@ const WalletOverview: React.FC<Props> = ({
   const [pressedUsd, setPressedUsd] = useState(false)
   const [pressedCard, setPressedCard] = useState(false)
   const { widthStyle: pillWidthStyle, onPillLayout } = useEqualPillWidth()
+  /** The Bitcoin row's height is where the divider sits; it grows with the font scale. */
+  const [btcRowHeight, setBtcRowHeight] = useState<number>()
 
   /** The dollar row rides the same loader while the region resolves, and stays inert
    *  meanwhile: reading the unresolved region as unrestricted is what showed a restricted
@@ -196,6 +203,7 @@ const WalletOverview: React.FC<Props> = ({
   return (
     <View style={styles.container}>
       <Pressable
+        onLayout={(event) => setBtcRowHeight(event.nativeEvent.layout.height)}
         onPressIn={() => setPressedBtc(true)}
         onPressOut={() => setPressedBtc(false)}
         onPress={() => {
@@ -320,6 +328,23 @@ const WalletOverview: React.FC<Props> = ({
           </Pressable>
         </>
       )}
+
+      {/* Last, so it draws and takes touches over both rows. Inside the card, not the
+          1dp divider, since Android drops touches outside a parent's bounds. Unseen until
+          the Bitcoin row has been measured, so it never shows anywhere but the divider. */}
+      {dividerAccessory && (
+        <View
+          style={[
+            styles.dividerAccessory,
+            btcRowHeight === undefined
+              ? styles.unmeasured
+              : { top: btcRowHeight + DIVIDER_HEIGHT / 2 },
+          ]}
+          pointerEvents="box-none"
+        >
+          {dividerAccessory}
+        </View>
+      )}
     </View>
   )
 }
@@ -350,7 +375,7 @@ const useStyles = makeStyles(({ colors }) => ({
     paddingVertical: 20,
   },
   separator: {
-    height: 1,
+    height: DIVIDER_HEIGHT,
     backgroundColor: colors.neutral,
     marginHorizontal: 14,
   },
@@ -384,4 +409,14 @@ const useStyles = makeStyles(({ colors }) => ({
     alignItems: "flex-end",
   },
   pressedOpacity: { opacity: 0.7 },
+  // Its box is the accessory's own, so the whole of it takes touches; shifted up by half
+  // to centre on the divider.
+  dividerAccessory: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    alignItems: "center",
+    transform: [{ translateY: "-50%" }],
+  },
+  unmeasured: { opacity: 0 },
 }))

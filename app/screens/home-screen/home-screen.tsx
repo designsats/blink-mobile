@@ -119,8 +119,6 @@ import { GateReason } from "@app/types/account"
 import { AccountType } from "@app/types/wallet"
 import { useLevel } from "@app/graphql/level-context"
 
-import { TextIconButton } from "./text-icon-button"
-
 const TransactionCountToTriggerSetDefaultAccountModal = 1
 const UPGRADE_MODAL_INITIAL_DELAY_MS = 1500
 /** Floor for conversions without a pool minimum (custodial intraledger always,
@@ -425,8 +423,11 @@ export const HomeScreen: React.FC = () => {
     })
   }
 
-  const { satsBalance, isLoading: balanceConversionLoading } =
-    useTotalBalance(accountBalances)
+  const {
+    satsBalance,
+    formattedBalance: formattedDisplayBalance,
+    isLoading: balanceConversionLoading,
+  } = useTotalBalance(accountBalances)
   /** The total reads in sats, whatever the display currency. */
   const { formatMoneyAmount } = useDisplayCurrency()
   const formattedBalance = formatMoneyAmount({
@@ -1105,6 +1106,7 @@ export const HomeScreen: React.FC = () => {
         <BalanceHeader
           loading={isTotalBalanceLoading}
           formattedBalance={formattedBalance}
+          formattedDisplayBalance={formattedDisplayBalance}
         />
         <View style={styles.badgeSlot}>
           {badgeSlotContent === "unseen" ? (
@@ -1171,19 +1173,6 @@ export const HomeScreen: React.FC = () => {
               >
                 {LL.HomeScreen.myAccounts()}
               </Text>
-              {shouldShowTransferButton && (
-                <DisabledFeature
-                  disabled={isTransferDisabled}
-                  onDisabledPress={onTransferDisabledPress}
-                  accessibilityLabel={LL.ConversionDetailsScreen.transfer()}
-                >
-                  <TextIconButton
-                    title={LL.ConversionDetailsScreen.transfer()}
-                    icon="transfer"
-                    onPress={() => onMenuClick("conversionDetails")}
-                  />
-                </DisabledFeature>
-              )}
             </View>
             <WalletOverview
               loading={loading}
@@ -1191,6 +1180,23 @@ export const HomeScreen: React.FC = () => {
               accounts={accountBalances}
               showBtcNotification={isOutgoing ? false : hasUnseenBtcTx}
               showUsdNotification={isOutgoing ? false : hasUnseenUsdTx}
+              dividerAccessory={
+                shouldShowTransferButton && (
+                  <DisabledFeature
+                    disabled={isTransferDisabled}
+                    onDisabledPress={onTransferDisabledPress}
+                    accessibilityLabel={LL.ConversionDetailsScreen.transfer()}
+                  >
+                    <GaloyIconButton
+                      name="transfer"
+                      size="medium"
+                      accessibilityRole="button"
+                      accessibilityLabel={LL.ConversionDetailsScreen.transfer()}
+                      onPress={() => onMenuClick("conversionDetails")}
+                    />
+                  </DisabledFeature>
+                )
+              }
             />
           </View>
           {homeErrorMessage && <GaloyErrorBox errorMessage={homeErrorMessage} />}

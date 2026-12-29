@@ -2,19 +2,13 @@ import * as React from "react"
 import ContentLoader, { Rect } from "react-content-loader/native"
 import { TouchableOpacity, View, Text } from "react-native"
 
-import { makeStyles, useTheme } from "@rn-vui/themed"
+import { makeStyles } from "@rn-vui/themed"
 
-import { GaloyIcon } from "@app/components/atomic/galoy-icon"
 import { HiddenBalancePlaceholder } from "@app/components/hidden-balance-placeholder/hidden-balance-placeholder"
 import { useHideAmount } from "@app/graphql/hide-amount-context"
 import { MAX_FONT_SIZE_MULTIPLIER } from "@app/rne-theme/text-scaling"
 import { testProps } from "@app/utils/testProps"
 import { fonts } from "@app/rne-theme/fonts"
-
-/** The eye's box and its gap to the amount. The amount carries the same width on its
- *  other side, so it stays centred on the screen with the eye beside it. */
-const EYE_BOX = 25
-const EYE_GAP = 5
 
 const Loader = () => {
   const styles = useStyles()
@@ -41,32 +35,53 @@ const splitFraction = (formatted: string): [string, string] => {
 
 type Props = {
   loading: boolean
+  /** The total in its default unit, bitcoin. */
   formattedBalance?: string
+  /** The same total in the display currency. Given, a tap steps bitcoin → display
+   *  currency → hidden → bitcoin; left out, a tap only hides and reveals. */
+  formattedDisplayBalance?: string
 }
 
-export const BalanceHeader: React.FC<Props> = ({ loading, formattedBalance }) => {
+export const BalanceHeader: React.FC<Props> = ({
+  loading,
+  formattedBalance,
+  formattedDisplayBalance,
+}) => {
   const styles = useStyles()
-  const {
-    theme: { colors },
-  } = useTheme()
 
   const { hideAmount, toggleHideAmount } = useHideAmount()
-  const [whole, fraction] = splitFraction(formattedBalance ?? "")
+  const [showsDisplayCurrency, setShowsDisplayCurrency] = React.useState(false)
+
+  /** A display currency that reads the same as bitcoin (no rate, or sats as the display
+   *  unit) is no step of its own. */
+  const hasDisplayStep =
+    formattedDisplayBalance !== undefined && formattedDisplayBalance !== formattedBalance
+  const shownBalance =
+    showsDisplayCurrency && hasDisplayStep ? formattedDisplayBalance : formattedBalance
+  const [whole, fraction] = splitFraction(shownBalance ?? "")
+
+  const rotateBalance = () => {
+    if (hideAmount) {
+      setShowsDisplayCurrency(false)
+      toggleHideAmount()
+      return
+    }
+    if (hasDisplayStep && !showsDisplayCurrency) {
+      setShowsDisplayCurrency(true)
+      return
+    }
+    setShowsDisplayCurrency(false)
+    toggleHideAmount()
+  }
 
   return (
     <View {...testProps("balance-header")} style={styles.balanceHeaderContainer}>
       {hideAmount ? (
-        <TouchableOpacity style={styles.balanceWrapper} onPress={toggleHideAmount}>
+        <TouchableOpacity style={styles.balanceWrapper} onPress={rotateBalance}>
           <HiddenBalancePlaceholder size="large" />
-          <View style={styles.hiddenEye} pointerEvents="none">
-            <GaloyIcon name="eye-slash" size={25} color={colors.textSecondary} />
-          </View>
         </TouchableOpacity>
       ) : (
-        <TouchableOpacity style={styles.amountWrapper} onPress={toggleHideAmount}>
-          <View style={styles.eye}>
-            <GaloyIcon name="eye" size={20} color={colors.textSecondary} />
-          </View>
+        <TouchableOpacity style={styles.amountWrapper} onPress={rotateBalance}>
           {loading ? (
             <Loader />
           ) : (
@@ -84,7 +99,6 @@ export const BalanceHeader: React.FC<Props> = ({ loading, formattedBalance }) =>
               {fraction ? <Text style={styles.fractionText}>{fraction}</Text> : null}
             </Text>
           )}
-          <View style={styles.eyeCounterweight} />
         </TouchableOpacity>
       )}
     </View>
@@ -101,33 +115,12 @@ const useStyles = makeStyles(({ colors }) => ({
     justifyContent: "center",
     alignItems: "center",
   },
-  hiddenEye: {
-    position: "absolute",
-    top: 0,
-    bottom: 0,
-    left: 0,
-    right: 0,
-    justifyContent: "center",
-    alignItems: "center",
-  },
   amountWrapper: {
     minHeight: 40,
     flexDirection: "row",
     alignItems: "center",
     alignSelf: "center",
     paddingHorizontal: 20,
-  },
-  // Figma sits the eye 1.5dp below the amount's centre.
-  eye: {
-    width: EYE_BOX,
-    height: EYE_BOX,
-    marginTop: 3,
-    marginRight: EYE_GAP,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  eyeCounterweight: {
-    width: EYE_BOX + EYE_GAP,
   },
   primaryBalanceText: {
     flexShrink: 1,
