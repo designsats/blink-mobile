@@ -13646,8 +13646,7 @@ type RootTranslation = {
 				/**
 				 * D​o​ ​n​o​t​ ​s​h​a​r​e​ ​w​i​t​h​ ​a​n​y​o​n​e
 				 */
-				doNotShare: string,
-				doNotShareWarning: string
+				doNotShare: string
 				/**
 				 * S​h​o​w​ ​a​s​ ​Q​R​ ​c​o​d​e
 				 */
@@ -14400,14 +14399,6 @@ type RootTranslation = {
 		 */
 		pickBackupDescription: string
 		/**
-		 * D​o​n​'​t​ ​l​o​s​e​ ​y​o​u​r​ ​m​o​n​e​y
-		 */
-		alertTitle: string
-		/**
-		 * N​e​v​e​r​ ​r​e​s​t​o​r​e​ ​f​r​o​m​ ​a​ ​b​a​c​k​u​p​ ​p​h​r​a​s​e​ ​s​o​m​e​o​n​e​ ​g​a​v​e​ ​y​o​u
-		 */
-		recognizePhraseBody: string
-		/**
 		 * S​c​a​n​ ​S​e​e​d​Q​R
 		 */
 		scanSeedQr: string
@@ -14430,7 +14421,14 @@ type RootTranslation = {
 		/**
 		 * C​o​u​l​d​n​'​t​ ​s​t​a​r​t​ ​t​h​e​ ​c​a​m​e​r​a​.​ ​T​r​y​ ​a​g​a​i​n​.
 		 */
-		seedQrCameraFailed: string,
+		seedQrCameraFailed: string
+		/**
+		 * D​o​n​'​t​ ​l​o​s​e​ ​y​o​u​r​ ​m​o​n​e​y
+		 */
+		alertTitle: string
+		/**
+		 * N​e​v​e​r​ ​r​e​s​t​o​r​e​ ​f​r​o​m​ ​a​ ​b​a​c​k​u​p​ ​p​h​r​a​s​e​ ​s​o​m​e​o​n​e​ ​g​a​v​e​ ​y​o​u
+		 */
 		alertBody: string
 		/**
 		 * G​o​t​ ​i​t
@@ -28659,8 +28657,7 @@ export type TranslationFunctions = {
 				/**
 				 * Do not share with anyone
 				 */
-				doNotShare: () => LocalizedString,
-				doNotShareWarning: () => LocalizedString
+				doNotShare: () => LocalizedString
 				/**
 				 * Show as QR code
 				 */
@@ -29398,14 +29395,6 @@ export type TranslationFunctions = {
 		 */
 		pickBackupDescription: () => LocalizedString
 		/**
-		 * Don't lose your money
-		 */
-		alertTitle: () => LocalizedString
-		/**
-		 * Never restore from a backup phrase someone gave you
-		 */
-		recognizePhraseBody: () => LocalizedString
-		/**
 		 * Scan SeedQR
 		 */
 		scanSeedQr: () => LocalizedString
@@ -29428,7 +29417,14 @@ export type TranslationFunctions = {
 		/**
 		 * Couldn't start the camera. Try again.
 		 */
-		seedQrCameraFailed: () => LocalizedString,
+		seedQrCameraFailed: () => LocalizedString
+		/**
+		 * Don't lose your money
+		 */
+		alertTitle: () => LocalizedString
+		/**
+		 * Never restore from a backup phrase someone gave you
+		 */
 		alertBody: () => LocalizedString
 		/**
 		 * Got it
