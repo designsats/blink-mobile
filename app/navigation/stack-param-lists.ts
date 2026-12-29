@@ -388,6 +388,7 @@ export type RootStackParamList = {
   accountMigrationEntry: undefined
   accountMigrationStart: undefined
   accountMigrationExplainer: undefined
+  accountMigrationDollarBalanceAlert: undefined
   accountMigrationKeepReceiving: undefined
   accountMigrationMerchantTools: undefined
   accountMigrationDownloadHistory: undefined
