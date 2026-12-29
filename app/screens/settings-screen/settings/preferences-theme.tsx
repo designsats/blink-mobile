@@ -12,14 +12,14 @@ export const ThemeSetting: React.FC = () => {
   const { navigate } = useNavigation<NativeStackNavigationProp<RootStackParamList>>()
 
   const { theme } = useEffectiveTheme()
-  let label = LL.SettingsScreen.setByOs()
+  let label = LL.SettingsScreen.themeAuto()
 
   switch (theme) {
     case "light":
-      label = LL.ThemeScreen.setToLight()
+      label = LL.SettingsScreen.themeLight()
       break
     case "dark":
-      label = LL.ThemeScreen.setToDark()
+      label = LL.SettingsScreen.themeDark()
       break
   }
 

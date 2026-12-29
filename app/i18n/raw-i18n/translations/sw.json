@@ -2571,7 +2571,16 @@
       "backupStatusNotCompleted": "Backup not complete",
       "loadError": "Could not load your account information.",
       "lightningAddressLabel": "Anwani ya Lightning"
-    }
+    },
+    "about": "Kuhusu",
+    "display": "Onyesho",
+    "bitcoinSymbol": "Alama ya bitcoin",
+    "securityCenter": "Kituo cha usalama",
+    "themeAuto": "Otomatiki",
+    "themeDark": "Giza",
+    "themeLight": "Mwanga",
+    "supportAndCommunity": "Msaada na Jamii",
+    "twitter": "Twitter"
   },
   "NotificationSettingsScreen": {
     "title": "Mipangilio ya Arifa",
@@ -4278,12 +4287,12 @@
     "title": "Hii ni akaunti isiyo ya udhamini",
     "body": "Ili kujifunza zaidi, soma chapisho letu la blogu",
     "cta": "Soma"
-    },
+  },
   "StaleCloudBundleBulletin": {
     "title": "Sasisha nakala yako ya wingu",
     "body": "Kifurushi chako cha dharura kwenye {provider} kimepitwa na wakati. Hifadhi nakala ya mkoba wako tena ili kukisasisha.",
     "cta": "Hifadhi nakala tena"
-    },
+  },
   "RecoveryBundleScreen": {
     "noBundleToExport": "Bado hakuna kifurushi cha dharura. Kinaundwa baada ya muamala wako wa kwanza.",
     "exportFailed": "Imeshindwa kupakua kifurushi cha dharura."

@@ -5,6 +5,11 @@ import { testProps } from "@app/utils/testProps"
 import { makeStyles, Text, Skeleton, useTheme } from "@rn-vui/themed"
 import { GaloyIcon, IconNamesType } from "@app/components/atomic/galoy-icon"
 
+import { SettingsBadge } from "./badge"
+
+/** Figma draws settings glyphs in a 16 frame; the 14px glyph inside it is the icon's own inset. */
+export const SETTINGS_ROW_ICON_SIZE = 16
+
 type Props = {
   title: string
   subtitle?: string
@@ -12,11 +17,15 @@ type Props = {
   leftGaloyIcon?: IconNamesType | React.ReactElement
   rightIcon?: IconNamesType | null | React.ReactElement
   extraComponentBesideTitle?: React.ReactElement
+  /** The row's current value, drawn as a chip in front of the right icon. */
+  badge?: string
   action: (() => void | Promise<void>) | null
   rightIconAction?: () => void | Promise<void>
   loading?: boolean
   spinner?: boolean
   expanded?: boolean
+  /** Set on a row that opens rows in place, so screen readers announce its state. */
+  disclosureExpanded?: boolean
 }
 
 export const SettingsRow: React.FC<Props> = ({
@@ -27,10 +36,12 @@ export const SettingsRow: React.FC<Props> = ({
   rightIcon = "",
   action,
   rightIconAction = action,
-  extraComponentBesideTitle = <></>,
+  extraComponentBesideTitle,
+  badge,
   loading,
   spinner,
   expanded = false,
+  disclosureExpanded,
 }) => {
   const [hovering, setHovering] = useState(false)
   const styles = useStyles({ hovering })
@@ -38,10 +49,10 @@ export const SettingsRow: React.FC<Props> = ({
     theme: { colors },
   } = useTheme()
 
-  if (loading) return <Skeleton style={styles.container} animation="pulse" />
+  if (loading) return <Skeleton style={styles.placeholder} animation="pulse" />
   if (spinner)
     return (
-      <View style={[styles.container, styles.center]}>
+      <View style={[styles.placeholder, styles.center]}>
         <ActivityIndicator />
       </View>
     )
@@ -52,7 +63,7 @@ export const SettingsRow: React.FC<Props> = ({
     hasLeftIcon &&
     leftGaloyIcon &&
     (typeof leftGaloyIcon === "string" ? (
-      <GaloyIcon name={leftGaloyIcon as IconNamesType} size={20} />
+      <GaloyIcon name={leftGaloyIcon as IconNamesType} size={SETTINGS_ROW_ICON_SIZE} />
     ) : (
       leftGaloyIcon
     ))
@@ -61,7 +72,7 @@ export const SettingsRow: React.FC<Props> = ({
     (typeof rightIcon === "string" ? (
       <GaloyIcon
         name={(rightIcon as IconNamesType) || defaultIcon}
-        size={20}
+        size={SETTINGS_ROW_ICON_SIZE}
         color={colors.accent}
       />
     ) : (
@@ -74,16 +85,22 @@ export const SettingsRow: React.FC<Props> = ({
       onPressOut={action ? () => setHovering(false) : () => {}}
       onPress={action ? action : undefined}
       {...testProps(title)}
+      {...(disclosureExpanded === undefined
+        ? {}
+        : {
+            accessibilityRole: "button" as const,
+            accessibilityState: { expanded: disclosureExpanded },
+          })}
     >
-      <View style={[styles.container, styles.spacing]}>
-        <View style={[styles.container, styles.spacing, styles.internalContainer]}>
+      <View style={styles.container}>
+        <View style={styles.internalContainer}>
           {LeftIcon}
-          <View>
+          <View style={styles.textContainer}>
             <View style={styles.sidetoside}>
-              <Text type="p2" numberOfLines={1} ellipsizeMode="tail" style={styles.title}>
+              <Text type="p3" numberOfLines={1} ellipsizeMode="tail" style={styles.title}>
                 {title}
               </Text>
-              <Text>{extraComponentBesideTitle}</Text>
+              {extraComponentBesideTitle}
             </View>
             {subtitle && (
               <Text
@@ -96,8 +113,10 @@ export const SettingsRow: React.FC<Props> = ({
             )}
           </View>
         </View>
+        {badge ? <SettingsBadge label={badge} /> : null}
         <Pressable
           onPress={rightIconAction ? rightIconAction : undefined}
+          hitSlop={rightIconHitSlop}
           {...testProps(title + "-right")}
         >
           <View style={styles.rightActionTouchArea}>{RightIcon}</View>
@@ -107,42 +126,52 @@ export const SettingsRow: React.FC<Props> = ({
   )
 }
 
+/** The icon box is 16; the slop keeps the old ~50dp target without growing the 48 row. */
+const rightIconHitSlop = { top: 16, bottom: 16, left: 14, right: 10 }
+
 const useStyles = makeStyles(({ colors }, { hovering }: { hovering: boolean }) => ({
+  // Figma: 48 tall, 14 top/bottom around a 20 line, content inset 14 left / 10 right.
   container: {
-    display: "flex",
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between",
-    columnGap: 16,
-    backgroundColor: hovering ? colors.neutral : undefined,
-    minHeight: 58,
-  },
-  spacing: {
-    paddingHorizontal: 8,
-    paddingRight: 0,
-  },
-  center: {
-    justifyContent: "space-around",
-  },
-  rightActionTouchArea: {
-    paddingVertical: 17,
+    columnGap: 14,
+    minHeight: 48,
+    paddingVertical: 14,
     paddingLeft: 14,
     paddingRight: 10,
-    position: "relative",
+    backgroundColor: hovering ? colors.neutral : undefined,
   },
-  sidetoside: {
-    display: "flex",
-    flexDirection: "row",
+  placeholder: {
+    minHeight: 48,
+  },
+  center: {
     alignItems: "center",
-    columnGap: 5,
+    justifyContent: "center",
+  },
+  rightActionTouchArea: {
+    minWidth: SETTINGS_ROW_ICON_SIZE,
+    alignItems: "center",
+    justifyContent: "center",
   },
   internalContainer: {
     flex: 1,
-    justifyContent: "flex-start",
-    paddingRight: 18,
+    flexDirection: "row",
+    alignItems: "center",
+    columnGap: 14,
     minWidth: 0,
   },
+  textContainer: {
+    flex: 1,
+    minWidth: 0,
+  },
+  sidetoside: {
+    flexDirection: "row",
+    alignItems: "center",
+    columnGap: 8,
+  },
+  // Paragraph 3 in Figma is 14/20; the theme's p3 is 14/18.
   title: {
     flexShrink: 1,
+    lineHeight: 20,
   },
 }))

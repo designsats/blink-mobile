@@ -123,6 +123,7 @@ export type RootStackParamList = {
   addressScreen: undefined
   defaultWallet: undefined
   theme: undefined
+  bitcoinSymbol: undefined
   sendBitcoinDestination?: {
     payment?: string
     username?: string

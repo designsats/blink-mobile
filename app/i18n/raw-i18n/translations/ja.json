@@ -2571,7 +2571,16 @@
             "backupStatusNotCompleted": "Backup not complete",
             "loadError": "Could not load your account information.",
             "lightningAddressLabel": "Lightningアドレス"
-        }
+        },
+        "about": "概要",
+        "display": "表示",
+        "bitcoinSymbol": "ビットコインの記号",
+        "securityCenter": "セキュリティセンター",
+        "themeAuto": "自動",
+        "themeDark": "ダーク",
+        "themeLight": "ライト",
+        "supportAndCommunity": "サポートとコミュニティ",
+        "twitter": "Twitter"
     },
     "NotificationSettingsScreen": {
         "title": "通知設定",

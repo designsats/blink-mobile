@@ -2571,7 +2571,16 @@
       "backupStatusNotCompleted": "Záloha nedokončena",
       "loadError": "Nepodařilo se načíst informace o vašem účtu.",
       "lightningAddressLabel": "Lightning adresa"
-    }
+    },
+    "about": "O účtu",
+    "display": "Zobrazení",
+    "bitcoinSymbol": "Symbol bitcoinu",
+    "securityCenter": "Centrum zabezpečení",
+    "themeAuto": "Automaticky",
+    "themeDark": "Tmavý",
+    "themeLight": "Světlý",
+    "supportAndCommunity": "Podpora a komunita",
+    "twitter": "Twitter"
   },
   "NotificationSettingsScreen": {
     "title": "Nastavení oznámení",
@@ -4278,12 +4287,12 @@
     "title": "Toto je non-custodial účet",
     "body": "Chcete-li se dozvědět více, přečtěte si náš příspěvek na blogu",
     "cta": "Číst"
-    },
+  },
   "StaleCloudBundleBulletin": {
     "title": "Aktualizujte zálohu v cloudu",
     "body": "Váš nouzový balíček v {provider} je zastaralý. Znovu zálohujte peněženku, abyste ho aktualizovali.",
     "cta": "Znovu zálohovat"
-    },
+  },
   "RecoveryBundleScreen": {
     "noBundleToExport": "Zatím nemáte nouzový balíček. Vytvoří se po vaší první transakci.",
     "exportFailed": "Nouzový balíček se nepodařilo stáhnout."

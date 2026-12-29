@@ -135,9 +135,9 @@ describe("ways to get paid rows", () => {
       expect(Linking.openURL).toHaveBeenCalledWith("https://donation-button.blink.sv/bob")
     })
 
-    it("donation button row is labelled with the donate copy", () => {
+    it("donation button row is labelled with the donation copy", () => {
       render(<AccountDonationButton />)
-      expect(lastRowProps().title).toBe("Donate Button")
+      expect(lastRowProps().title).toBe("Donation button")
     })
   })
 

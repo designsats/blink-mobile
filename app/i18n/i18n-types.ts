@@ -8332,7 +8332,7 @@ type RootTranslation = {
 		 */
 		addressDisabled: string
 		/**
-		 * D​o​n​a​t​e​ ​B​u​t​t​o​n
+		 * D​o​n​a​t​i​o​n​ ​b​u​t​t​o​n
 		 */
 		donationButton: string
 		/**
@@ -8496,6 +8496,42 @@ type RootTranslation = {
 			 */
 			loadError: string
 		}
+		/**
+		 * A​b​o​u​t
+		 */
+		about: string
+		/**
+		 * D​i​s​p​l​a​y
+		 */
+		display: string
+		/**
+		 * B​i​t​c​o​i​n​ ​s​y​m​b​o​l
+		 */
+		bitcoinSymbol: string
+		/**
+		 * S​e​c​u​r​i​t​y​ ​c​e​n​t​e​r
+		 */
+		securityCenter: string
+		/**
+		 * A​u​t​o
+		 */
+		themeAuto: string
+		/**
+		 * D​a​r​k
+		 */
+		themeDark: string
+		/**
+		 * L​i​g​h​t
+		 */
+		themeLight: string
+		/**
+		 * S​u​p​p​o​r​t​ ​&​ ​C​o​m​m​u​n​i​t​y
+		 */
+		supportAndCommunity: string
+		/**
+		 * T​w​i​t​t​e​r
+		 */
+		twitter: string
 	}
 	NotificationSettingsScreen: {
 		/**
@@ -10572,7 +10608,7 @@ type RootTranslation = {
 		 */
 		contactUs: string
 		/**
-		 * J​o​i​n​ ​t​h​e​ ​c​o​m​m​u​n​i​t​y
+		 * J​o​i​n​ ​t​h​e​ ​C​o​m​m​u​n​i​t​y
 		 */
 		joinTheCommunity: string
 		/**
@@ -23009,7 +23045,7 @@ export type TranslationFunctions = {
 		 */
 		addressDisabled: () => LocalizedString
 		/**
-		 * Donate Button
+		 * Donation button
 		 */
 		donationButton: () => LocalizedString
 		/**
@@ -23171,6 +23207,42 @@ export type TranslationFunctions = {
 			 */
 			loadError: () => LocalizedString
 		}
+		/**
+		 * About
+		 */
+		about: () => LocalizedString
+		/**
+		 * Display
+		 */
+		display: () => LocalizedString
+		/**
+		 * Bitcoin symbol
+		 */
+		bitcoinSymbol: () => LocalizedString
+		/**
+		 * Security center
+		 */
+		securityCenter: () => LocalizedString
+		/**
+		 * Auto
+		 */
+		themeAuto: () => LocalizedString
+		/**
+		 * Dark
+		 */
+		themeDark: () => LocalizedString
+		/**
+		 * Light
+		 */
+		themeLight: () => LocalizedString
+		/**
+		 * Support & Community
+		 */
+		supportAndCommunity: () => LocalizedString
+		/**
+		 * Twitter
+		 */
+		twitter: () => LocalizedString
 	}
 	NotificationSettingsScreen: {
 		/**
@@ -25200,7 +25272,7 @@ export type TranslationFunctions = {
 		 */
 		contactUs: () => LocalizedString
 		/**
-		 * Join the community
+		 * Join the Community
 		 */
 		joinTheCommunity: () => LocalizedString
 		/**

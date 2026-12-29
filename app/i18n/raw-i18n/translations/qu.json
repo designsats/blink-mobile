@@ -2571,7 +2571,16 @@
       "backupStatusNotCompleted": "Backup not complete",
       "loadError": "Could not load your account information.",
       "lightningAddressLabel": "Lightning chaskiyninkuna"
-    }
+    },
+    "about": "Imamanta",
+    "display": "Rikuchiy",
+    "bitcoinSymbol": "Bitcoin unanchan",
+    "securityCenter": "Chiqapkay wasi",
+    "themeAuto": "Kikinmanta",
+    "themeDark": "Tutayaq",
+    "themeLight": "K'anchaq",
+    "supportAndCommunity": "Yanapay hinallataq ayllu",
+    "twitter": "Twitter"
   },
   "NotificationSettingsScreen": {
     "title": "Willakuy churanakuna",
@@ -4278,12 +4287,12 @@
     "title": "Kayqa mana waqaychasqa kuentam",
     "body": "Astawan yachanaykipaq, blog qillqaykuta ñawinchay",
     "cta": "Ñawinchay"
-    },
+  },
   "StaleCloudBundleBulletin": {
     "title": "Phuyupi waqaychasqaykita musuqchay",
     "body": "{provider} nisqapi utqay qipiyki mawk'añam. Qullqikuqniykita hukmanta waqaychay musuqchanaykipaq.",
     "cta": "Hukmanta waqaychay"
-    },
+  },
   "RecoveryBundleScreen": {
     "noBundleToExport": "Manaraq utqay qipi kanchu. Ñawpaq kaq pagasqaykimanta qhipata ruwakun.",
     "exportFailed": "Utqay qipita mana uraykachiyta atikurqanchu."

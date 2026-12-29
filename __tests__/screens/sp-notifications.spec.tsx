@@ -7,28 +7,6 @@ import { NotificationSetting } from "@app/screens/settings-screen/settings/sp-no
 
 import { ContextForScreen } from "./helper"
 
-let mockedQueryResult: Record<string, unknown> = {}
-
-const buildQueryResult = (disabledCategories: string[]) => ({
-  data: {
-    me: {
-      defaultAccount: {
-        notificationSettings: {
-          push: {
-            enabled: true,
-            disabledCategories,
-          },
-        },
-      },
-    },
-  },
-})
-
-jest.mock("@app/graphql/generated", () => ({
-  ...jest.requireActual("@app/graphql/generated"),
-  useNotificationSettingsQuery: jest.fn(() => mockedQueryResult),
-}))
-
 jest.mock("@app/hooks/use-app-config", () => ({
   useAppConfig: () => ({
     appConfig: {
@@ -52,87 +30,26 @@ describe("NotificationSetting", () => {
     jest.clearAllMocks()
     loadLocale("en")
     LL = i18nObject("en")
-    mockedQueryResult = buildQueryResult([])
   })
 
-  it("shows 'All' when no categories are disabled", () => {
-    mockedQueryResult = buildQueryResult([])
-
+  it("is titled Notifications, with no status suffix", () => {
     render(
       <ContextForScreen>
         <NotificationSetting />
       </ContextForScreen>,
     )
 
-    expect(
-      screen.getByText(
-        `${LL.common.notifications()}: ${LL.NotificationSettingsScreen.statusAll()}`,
-      ),
-    ).toBeTruthy()
-  })
-
-  it("shows 'None' when all categories are disabled", () => {
-    mockedQueryResult = buildQueryResult(["Payments", "Circles", "Price", "Marketing"])
-
-    render(
-      <ContextForScreen>
-        <NotificationSetting />
-      </ContextForScreen>,
-    )
-
-    expect(
-      screen.getByText(
-        `${LL.common.notifications()}: ${LL.NotificationSettingsScreen.statusNone()}`,
-      ),
-    ).toBeTruthy()
-  })
-
-  it("shows 'Some' when only some categories are disabled", () => {
-    mockedQueryResult = buildQueryResult(["Marketing"])
-
-    render(
-      <ContextForScreen>
-        <NotificationSetting />
-      </ContextForScreen>,
-    )
-
-    expect(
-      screen.getByText(
-        `${LL.common.notifications()}: ${LL.NotificationSettingsScreen.statusSome()}`,
-      ),
-    ).toBeTruthy()
-  })
-
-  it("shows 'All' when query data is unavailable", () => {
-    mockedQueryResult = { data: undefined }
-
-    render(
-      <ContextForScreen>
-        <NotificationSetting />
-      </ContextForScreen>,
-    )
-
-    expect(
-      screen.getByText(
-        `${LL.common.notifications()}: ${LL.NotificationSettingsScreen.statusAll()}`,
-      ),
-    ).toBeTruthy()
+    expect(screen.getByText(LL.common.notifications())).toBeTruthy()
   })
 
   it("navigates to notificationSettingsScreen on press", () => {
-    mockedQueryResult = buildQueryResult([])
-
     render(
       <ContextForScreen>
         <NotificationSetting />
       </ContextForScreen>,
     )
 
-    fireEvent.press(
-      screen.getByText(
-        `${LL.common.notifications()}: ${LL.NotificationSettingsScreen.statusAll()}`,
-      ),
-    )
+    fireEvent.press(screen.getByText(LL.common.notifications()))
 
     expect(mockNavigate).toHaveBeenCalledWith("notificationSettingsScreen")
   })

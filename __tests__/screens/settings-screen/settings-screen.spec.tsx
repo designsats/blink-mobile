@@ -87,6 +87,11 @@ const LoggedInWithUsername = ({ mock }: { mock: MockedResponse[] }) => (
   </MockedProvider>
 )
 
+/** The pay rows sit under "Ways to get paid", which opens them in place. */
+const openWaysToGetPaid = async () => {
+  fireEvent.press(await screen.findByText("Ways to get paid"))
+}
+
 const notificationTitle = "Test notification"
 const notificationBody = "Test body"
 const notificationCreatedAt = 1_720_000_000
@@ -511,6 +516,7 @@ describe("Settings Screen", () => {
       </ContextForScreen>,
     )
 
+    await openWaysToGetPaid()
     const elements = await screen.findAllByText("test1@blink.sv")
     expect(elements.length).toBeGreaterThan(0)
 
@@ -581,6 +587,7 @@ describe("Settings Screen", () => {
           setTimeout(resolve, 10)
         }),
     )
+    await openWaysToGetPaid()
 
     expect(screen.getByText(lnAddress)).toBeTruthy()
 
@@ -797,7 +804,15 @@ describe("Settings Screen Anon gating", () => {
     )
     await flushEffects()
 
-    expect(screen.queryByLabelText("Ways to get paid")).toBeNull()
+    /** The label now names the row that opens the pay links in place, not a gate:
+     *  pressing it opens the rows and never reaches the Enhanced prompt. */
+    const row = screen.getByLabelText("Ways to get paid")
+    fireEvent.press(row)
+
+    expect(screen.getByLabelText("Ways to get paid").props.accessibilityState).toEqual(
+      expect.objectContaining({ expanded: true }),
+    )
+    expect(mockPromptEnhancedMode).not.toHaveBeenCalled()
   })
 
   it("gates the Ways-to-get-paid group in Anon mode", async () => {

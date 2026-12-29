@@ -2571,7 +2571,16 @@
       "backupStatusNotCompleted": "Backup not complete",
       "loadError": "Could not load your account information.",
       "lightningAddressLabel": "Lightning-adres"
-    }
+    },
+    "about": "Over",
+    "display": "Weergave",
+    "bitcoinSymbol": "Bitcoinsymbool",
+    "securityCenter": "Beveiligingscentrum",
+    "themeAuto": "Automatisch",
+    "themeDark": "Donker",
+    "themeLight": "Licht",
+    "supportAndCommunity": "Ondersteuning en community",
+    "twitter": "Twitter"
   },
   "NotificationSettingsScreen": {
     "title": "Notificatie instellingen",
@@ -4278,12 +4287,12 @@
     "title": "Dit is een niet-bewaarde rekening",
     "body": "Lees ons blogbericht voor meer informatie",
     "cta": "Lezen"
-    },
+  },
   "StaleCloudBundleBulletin": {
     "title": "Werk je cloudback-up bij",
     "body": "Je noodbundel in {provider} is verouderd. Maak opnieuw een back-up van je portemonnee om hem bij te werken.",
     "cta": "Opnieuw back-up maken"
-    },
+  },
   "RecoveryBundleScreen": {
     "noBundleToExport": "Nog geen noodbundel. Die wordt gemaakt na je eerste transactie.",
     "exportFailed": "Kan de noodbundel niet downloaden."

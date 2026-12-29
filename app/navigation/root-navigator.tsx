@@ -47,6 +47,7 @@ import { DefaultWalletScreen } from "@app/screens/settings-screen/default-wallet
 import { DisplayCurrencyScreen } from "@app/screens/settings-screen/display-currency-screen"
 import { NotificationSettingsScreen } from "@app/screens/settings-screen/notifications-screen"
 import { ThemeScreen } from "@app/screens/settings-screen/theme-screen"
+import { BitcoinSymbolScreen } from "@app/screens/settings-screen/bitcoin-symbol-screen"
 import { FeeRatesScreen } from "@app/screens/settings-screen/fee-rates-screen"
 import { TransactionLimitsScreen } from "@app/screens/settings-screen/transaction-limits-screen"
 import {
@@ -690,6 +691,13 @@ export const RootStack = () => {
         component={ThemeScreen}
         options={() => ({
           title: LL.ThemeScreen.title(),
+        })}
+      />
+      <RootNavigator.Screen
+        name="bitcoinSymbol"
+        component={BitcoinSymbolScreen}
+        options={() => ({
+          title: LL.SettingsScreen.bitcoinSymbol(),
         })}
       />
       <RootNavigator.Screen

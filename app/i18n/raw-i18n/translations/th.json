@@ -2571,7 +2571,16 @@
       "backupStatusNotCompleted": "Backup not complete",
       "loadError": "Could not load your account information.",
       "lightningAddressLabel": "ที่อยู่ Lightning"
-    }
+    },
+    "about": "เกี่ยวกับ",
+    "display": "การแสดงผล",
+    "bitcoinSymbol": "สัญลักษณ์บิตคอยน์",
+    "securityCenter": "ศูนย์ความปลอดภัย",
+    "themeAuto": "อัตโนมัติ",
+    "themeDark": "มืด",
+    "themeLight": "สว่าง",
+    "supportAndCommunity": "การสนับสนุนและชุมชน",
+    "twitter": "Twitter"
   },
   "NotificationSettingsScreen": {
     "title": "ตั้งค่าการแจ้งเตือน",
@@ -4278,12 +4287,12 @@
     "title": "นี่คือบัญชีแบบไม่ฝากดูแล",
     "body": "อ่านบล็อกโพสต์ของเราเพื่อเรียนรู้เพิ่มเติม",
     "cta": "อ่าน"
-    },
+  },
   "StaleCloudBundleBulletin": {
     "title": "อัปเดตข้อมูลสำรองบนคลาวด์",
     "body": "ชุดข้อมูลฉุกเฉินของคุณใน {provider} ไม่เป็นปัจจุบัน สำรองข้อมูลกระเป๋าเงินอีกครั้งเพื่ออัปเดต",
     "cta": "สำรองข้อมูลอีกครั้ง"
-    },
+  },
   "RecoveryBundleScreen": {
     "noBundleToExport": "ยังไม่มีชุดข้อมูลฉุกเฉิน ระบบจะสร้างหลังจากธุรกรรมแรกของคุณ",
     "exportFailed": "ไม่สามารถดาวน์โหลดชุดข้อมูลฉุกเฉินได้"

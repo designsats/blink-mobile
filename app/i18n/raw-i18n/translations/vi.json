@@ -2571,7 +2571,16 @@
       "backupStatusNotCompleted": "Backup not complete",
       "loadError": "Could not load your account information.",
       "lightningAddressLabel": "Địa chỉ Lightning"
-    }
+    },
+    "about": "Giới thiệu",
+    "display": "Hiển thị",
+    "bitcoinSymbol": "Ký hiệu bitcoin",
+    "securityCenter": "Trung tâm bảo mật",
+    "themeAuto": "Tự động",
+    "themeDark": "Tối",
+    "themeLight": "Sáng",
+    "supportAndCommunity": "Hỗ trợ và cộng đồng",
+    "twitter": "Twitter"
   },
   "NotificationSettingsScreen": {
     "title": "Cài đặt thông báo",
@@ -4278,12 +4287,12 @@
     "title": "Đây là tài khoản không lưu ký",
     "body": "Để tìm hiểu thêm, hãy đọc bài viết trên blog của chúng tôi",
     "cta": "Đọc"
-    },
+  },
   "StaleCloudBundleBulletin": {
     "title": "Cập nhật bản sao lưu trên đám mây",
     "body": "Gói khẩn cấp của bạn trong {provider} đã cũ. Hãy sao lưu ví của bạn lại để cập nhật.",
     "cta": "Sao lưu lại"
-    },
+  },
   "RecoveryBundleScreen": {
     "noBundleToExport": "Chưa có gói khẩn cấp. Gói được tạo sau giao dịch đầu tiên của bạn.",
     "exportFailed": "Không thể tải xuống gói khẩn cấp."

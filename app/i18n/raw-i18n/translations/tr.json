@@ -2571,7 +2571,16 @@
       "backupStatusNotCompleted": "Backup not complete",
       "loadError": "Could not load your account information.",
       "lightningAddressLabel": "Lightning adresi"
-    }
+    },
+    "about": "Hakkında",
+    "display": "Görünüm",
+    "bitcoinSymbol": "Bitcoin simgesi",
+    "securityCenter": "Güvenlik merkezi",
+    "themeAuto": "Otomatik",
+    "themeDark": "Koyu",
+    "themeLight": "Açık",
+    "supportAndCommunity": "Destek ve Topluluk",
+    "twitter": "Twitter"
   },
   "NotificationSettingsScreen": {
     "title": "Bildirim Ayarları",
@@ -4278,12 +4287,12 @@
     "title": "Bu, saklamasız bir hesaptır",
     "body": "Daha fazla bilgi için blog yazımızı okuyun",
     "cta": "Oku"
-    },
+  },
   "StaleCloudBundleBulletin": {
     "title": "Bulut yedeğini güncelle",
     "body": "{provider} içindeki acil durum paketin güncel değil. Güncellemek için cüzdanını yeniden yedekle.",
     "cta": "Yeniden yedekle"
-    },
+  },
   "RecoveryBundleScreen": {
     "noBundleToExport": "Henüz acil durum paketi yok. İlk işleminden sonra oluşturulur.",
     "exportFailed": "Acil durum paketi indirilemedi."

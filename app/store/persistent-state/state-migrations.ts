@@ -1,4 +1,5 @@
 import { GALOY_INSTANCES, GaloyInstance, GaloyInstanceInput } from "@app/config"
+import { type BitcoinSymbol } from "./bitcoin-symbol"
 import { type LastTransferChoice } from "./last-transfer-choice"
 import { type PreferredAmountCurrency } from "./preferred-amount-currency"
 import { type StoredFiatCurrencies } from "./self-custodial-fiat-currencies"
@@ -379,6 +380,10 @@ type PersistentState_24 = Omit<PersistentState_23, "schemaVersion"> & {
   // so core holding it still reads as Default rather than as a pick. Optional and unset
   // reads as "nothing sent", so it needs no schema bump.
   phoneLanguageSentByUserId?: Record<string, string>
+  // The unit Settings > Display > Bitcoin symbol shows bitcoin amounts in, per account
+  // like the theme. Optional and unset reads as "SAT", the default, so it needs no
+  // schema bump.
+  bitcoinSymbolByAccountId?: Record<string, BitcoinSymbol>
 }
 
 const migrate24ToCurrent = (state: PersistentState_24): Promise<PersistentState> =>

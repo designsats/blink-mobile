@@ -48,7 +48,7 @@ export const SettingsCard: React.FC<SettingsCardProps> = ({
           </Text>
           <Text style={styles.description}>{description}</Text>
         </View>
-        <GaloyIcon name="caret-right" size={20} color={String(colors.accent)} />
+        <GaloyIcon name="caret-right" size={16} color={String(colors.accent)} />
       </View>
     </Pressable>
   )
@@ -58,14 +58,16 @@ const useStyles = makeStyles(({ colors }, { borderColor }: { borderColor?: strin
   container: {
     borderRadius: radius.default,
     backgroundColor: colors.surfaceInteractive,
-    padding: 14,
+    paddingVertical: 14,
+    paddingLeft: 14,
+    paddingRight: 10,
     borderWidth: borderColor ? 1 : 0,
     borderColor: borderColor ?? "transparent",
   },
   content: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 16,
+    gap: 14,
   },
   textContainer: {
     flex: 1,

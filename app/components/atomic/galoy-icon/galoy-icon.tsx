@@ -84,6 +84,7 @@ import {
   WarningIcon,
   XIcon,
   XCircleIcon,
+  XLogoIcon,
 } from "phosphor-react-native"
 
 import Alert from "@app/assets/icons-redesign/alert.svg"
@@ -229,6 +230,7 @@ const phosphorIconMap = {
   "copy-paste": CopyIcon,
   "delivery": PackageIcon,
   "approved": CheckCircleIcon,
+  "x-logo": XLogoIcon,
 } as const
 
 const customSvgMap = {

@@ -76,15 +76,15 @@ describe("BackupWalletSetting", () => {
     expect(queryByTestId("settings-row")).toBeNull()
   })
 
-  it("returns null before first completion — the warning banner is the entry point then", () => {
+  it("renders before the first completion too — Backups is the one door into every method", () => {
     mockActiveAccount.mockReturnValue({
       type: AccountType.SelfCustodial,
     })
     mockBackupState.mockReturnValue({ status: "none" })
 
-    const { queryByTestId } = render(<BackupWalletSetting />)
+    const { getByTestId } = render(<BackupWalletSetting />)
 
-    expect(queryByTestId("settings-row")).toBeNull()
+    expect(getByTestId("settings-row")).toBeTruthy()
   })
 
   it("returns null when no active account", () => {

@@ -2571,7 +2571,16 @@
             "backupStatusNotCompleted": "Backup unvollständig",
             "loadError": "Kontoinformationen konnten nicht geladen werden.",
             "lightningAddressLabel": "Lightning-Adresse"
-        }
+        },
+        "about": "Über",
+        "display": "Anzeige",
+        "bitcoinSymbol": "Bitcoin-Symbol",
+        "securityCenter": "Sicherheitscenter",
+        "themeAuto": "Automatisch",
+        "themeDark": "Dunkel",
+        "themeLight": "Hell",
+        "supportAndCommunity": "Support & Community",
+        "twitter": "Twitter"
     },
     "NotificationSettingsScreen": {
         "title": "Benachrichtigungseinstellungen",

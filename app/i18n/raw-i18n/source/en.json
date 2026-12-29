@@ -2530,7 +2530,7 @@
         "posCopied": "Your point of sale link has been copied",
         "createAddress": "Create Lightning address",
         "addressDisabled": "(disabled)",
-        "donationButton": "Donate Button",
+        "donationButton": "Donation button",
         "btcpayServer": "BTCPay Server",
         "woocommerce": "WooCommerce",
         "activated": "Activated",
@@ -2571,7 +2571,16 @@
             "backupStatusCompleted": "Backup complete",
             "backupStatusNotCompleted": "Backup not complete",
             "loadError": "Could not load your account information."
-        }
+        },
+        "about": "About",
+        "display": "Display",
+        "bitcoinSymbol": "Bitcoin symbol",
+        "securityCenter": "Security center",
+        "themeAuto": "Auto",
+        "themeDark": "Dark",
+        "themeLight": "Light",
+        "supportAndCommunity": "Support & Community",
+        "twitter": "Twitter"
     },
     "NotificationSettingsScreen": {
         "title": "Notification settings",
@@ -3163,7 +3172,7 @@
     },
     "support": {
         "contactUs": "Need help? Contact us.",
-        "joinTheCommunity": "Join the community",
+        "joinTheCommunity": "Join the Community",
         "whatsapp": "WhatsApp",
         "email": "Email",
         "sms": "SMS",

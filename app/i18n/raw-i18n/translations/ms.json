@@ -2571,7 +2571,16 @@
       "backupStatusNotCompleted": "Backup not complete",
       "loadError": "Could not load your account information.",
       "lightningAddressLabel": "Alamat Lightning"
-    }
+    },
+    "about": "Perihal",
+    "display": "Paparan",
+    "bitcoinSymbol": "Simbol bitcoin",
+    "securityCenter": "Pusat keselamatan",
+    "themeAuto": "Auto",
+    "themeDark": "Gelap",
+    "themeLight": "Cerah",
+    "supportAndCommunity": "Sokongan & Komuniti",
+    "twitter": "Twitter"
   },
   "NotificationSettingsScreen": {
     "title": "Tetapan Notifikasi",
@@ -4278,12 +4287,12 @@
     "title": "Ini ialah akaun bukan kustodial",
     "body": "Untuk mengetahui lebih lanjut, baca catatan blog kami",
     "cta": "Baca"
-    },
+  },
   "StaleCloudBundleBulletin": {
     "title": "Kemas kini sandaran awan anda",
     "body": "Bundel kecemasan anda dalam {provider} sudah lapuk. Sandarkan dompet anda sekali lagi untuk mengemas kininya.",
     "cta": "Sandarkan semula"
-    },
+  },
   "RecoveryBundleScreen": {
     "noBundleToExport": "Belum ada bundel kecemasan. Ia dicipta selepas transaksi pertama anda.",
     "exportFailed": "Tidak dapat memuat turun bundel kecemasan."

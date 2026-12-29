@@ -2571,7 +2571,16 @@
             "backupStatusNotCompleted": "Respaldo incompleto",
             "loadError": "No se pudo cargar la información de tu cuenta.",
             "lightningAddressLabel": "Dirección Lightning"
-        }
+        },
+        "about": "Información",
+        "display": "Visualización",
+        "bitcoinSymbol": "Símbolo de bitcoin",
+        "securityCenter": "Centro de seguridad",
+        "themeAuto": "Automático",
+        "themeDark": "Oscuro",
+        "themeLight": "Claro",
+        "supportAndCommunity": "Soporte y comunidad",
+        "twitter": "Twitter"
     },
     "NotificationSettingsScreen": {
         "title": "Configuración de notificaciones",

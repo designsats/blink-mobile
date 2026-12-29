@@ -2571,7 +2571,16 @@
       "backupStatusNotCompleted": "Backup not complete",
       "loadError": "Could not load your account information.",
       "lightningAddressLabel": "Endagiriro ya Lightning"
-    }
+    },
+    "about": "Ebikwata ku akawunti",
+    "display": "Endabika",
+    "bitcoinSymbol": "Akabonero ka bitcoin",
+    "securityCenter": "Ekifo ky'obukuumi",
+    "themeAuto": "Mu bwangu",
+    "themeDark": "Enzirugavu",
+    "themeLight": "Ey'ekitangaala",
+    "supportAndCommunity": "Obuyambi n'ekitundu",
+    "twitter": "Twitter"
   },
   "NotificationSettingsScreen": {
     "title": "Enteekateeka Ezitegeeza",
@@ -4278,12 +4287,12 @@
     "title": "Eno ye akawunti etakuumibwa",
     "body": "Okumanya ebisingawo, soma blog yaffe",
     "cta": "Soma"
-    },
+  },
   "StaleCloudBundleBulletin": {
     "title": "Zza obuggya kkopi yo ey'omu kire",
     "body": "Ekipakiti kyo eky'obwangu mu {provider} kikadde. Koppa akawunti yo nate okukizza obuggya.",
     "cta": "Koppa nate"
-    },
+  },
   "RecoveryBundleScreen": {
     "noBundleToExport": "Tewannabaawo kipakiti kya bwangu. Kikolebwa oluvannyuma lw'okusasula kwo okusooka.",
     "exportFailed": "Tetusobodde kuwanula kipakiti kya bwangu."

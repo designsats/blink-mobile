@@ -2571,7 +2571,16 @@
       "backupStatusNotCompleted": "Backup not complete",
       "loadError": "Could not load your account information.",
       "lightningAddressLabel": "عنوان Lightning"
-    }
+    },
+    "about": "حول",
+    "display": "العرض",
+    "bitcoinSymbol": "رمز البيتكوين",
+    "securityCenter": "مركز الأمان",
+    "themeAuto": "تلقائي",
+    "themeDark": "داكن",
+    "themeLight": "فاتح",
+    "supportAndCommunity": "الدعم والمجتمع",
+    "twitter": "Twitter"
   },
   "NotificationSettingsScreen": {
     "title": "إعدادات الإشعارات",
@@ -4278,12 +4287,12 @@
     "title": "هذا حساب غير حافظ",
     "body": "لمعرفة المزيد، اقرأ منشور مدونتنا",
     "cta": "اقرأ"
-    },
+  },
   "StaleCloudBundleBulletin": {
     "title": "حدّث نسختك الاحتياطية السحابية",
     "body": "حزمة الطوارئ في {provider} قديمة. انسخ محفظتك احتياطيًا مرة أخرى لتحديثها.",
     "cta": "نسخ احتياطي مرة أخرى"
-    },
+  },
   "RecoveryBundleScreen": {
     "noBundleToExport": "لا توجد حزمة طوارئ بعد. يتم إنشاؤها بعد معاملتك الأولى.",
     "exportFailed": "تعذّر تنزيل حزمة الطوارئ."

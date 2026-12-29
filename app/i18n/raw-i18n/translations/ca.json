@@ -2571,7 +2571,16 @@
       "backupStatusNotCompleted": "Backup not complete",
       "loadError": "Could not load your account information.",
       "lightningAddressLabel": "Adreça Lightning"
-    }
+    },
+    "about": "Informació",
+    "display": "Visualització",
+    "bitcoinSymbol": "Símbol de bitcoin",
+    "securityCenter": "Centre de seguretat",
+    "themeAuto": "Automàtic",
+    "themeDark": "Fosc",
+    "themeLight": "Clar",
+    "supportAndCommunity": "Suport i comunitat",
+    "twitter": "Twitter"
   },
   "NotificationSettingsScreen": {
     "title": "Configuració de notificacions",
@@ -4278,12 +4287,12 @@
     "title": "Aquest és un compte no custodi",
     "body": "Per saber-ne més, llegeix la nostra entrada del blog",
     "cta": "Llegeix"
-    },
+  },
   "StaleCloudBundleBulletin": {
     "title": "Actualitza la teva còpia al núvol",
     "body": "El teu paquet d'emergència a {provider} no està actualitzat. Torna a fer una còpia de seguretat de la cartera per actualitzar-lo.",
     "cta": "Torna a fer la còpia"
-    },
+  },
   "RecoveryBundleScreen": {
     "noBundleToExport": "Encara no hi ha cap paquet d'emergència. Es crea després de la teva primera transacció.",
     "exportFailed": "No s'ha pogut baixar el paquet d'emergència."

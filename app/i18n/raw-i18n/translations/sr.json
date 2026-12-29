@@ -2571,7 +2571,16 @@
       "backupStatusNotCompleted": "Backup not complete",
       "loadError": "Could not load your account information.",
       "lightningAddressLabel": "Lightning адреса"
-    }
+    },
+    "about": "О налогу",
+    "display": "Приказ",
+    "bitcoinSymbol": "Симбол биткоина",
+    "securityCenter": "Безбедносни центар",
+    "themeAuto": "Аутоматски",
+    "themeDark": "Тамна",
+    "themeLight": "Светла",
+    "supportAndCommunity": "Подршка и заједница",
+    "twitter": "Twitter"
   },
   "NotificationSettingsScreen": {
     "title": "Подешавања обавештења",
@@ -4278,12 +4287,12 @@
     "title": "Ово је не-кастодијални налог",
     "body": "Да бисте сазнали више, прочитајте наш блог пост",
     "cta": "Прочитај"
-    },
+  },
   "StaleCloudBundleBulletin": {
     "title": "Ажурирај резервну копију у облаку",
     "body": "Твој хитни пакет у {provider} је застарео. Поново направи резервну копију новчаника да би га ажурирао.",
     "cta": "Поново направи копију"
-    },
+  },
   "RecoveryBundleScreen": {
     "noBundleToExport": "Још нема хитног пакета. Креира се након твоје прве трансакције.",
     "exportFailed": "Није могуће преузети хитни пакет."

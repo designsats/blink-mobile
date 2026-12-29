@@ -2571,7 +2571,16 @@
       "backupStatusNotCompleted": "Backup not complete",
       "loadError": "Could not load your account information.",
       "lightningAddressLabel": "Lightning-adresse"
-    }
+    },
+    "about": "Om",
+    "display": "Visning",
+    "bitcoinSymbol": "Bitcoin-symbol",
+    "securityCenter": "Sikkerhedscenter",
+    "themeAuto": "Automatisk",
+    "themeDark": "Mørk",
+    "themeLight": "Lys",
+    "supportAndCommunity": "Support og fællesskab",
+    "twitter": "Twitter"
   },
   "NotificationSettingsScreen": {
     "title": "Notifikationsindstillinger",
@@ -4278,12 +4287,12 @@
     "title": "Dette er en ikke-depotkonto",
     "body": "Læs vores blogindlæg for at lære mere",
     "cta": "Læs"
-    },
+  },
   "StaleCloudBundleBulletin": {
     "title": "Opdater din sikkerhedskopi i skyen",
     "body": "Dit nødbundt i {provider} er forældet. Sikkerhedskopiér din tegnebog igen for at opdatere det.",
     "cta": "Sikkerhedskopiér igen"
-    },
+  },
   "RecoveryBundleScreen": {
     "noBundleToExport": "Intet nødbundt endnu. Det oprettes efter din første transaktion.",
     "exportFailed": "Kunne ikke downloade nødbundtet."

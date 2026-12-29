@@ -2571,7 +2571,16 @@
       "backupStatusNotCompleted": "Backup not complete",
       "loadError": "Could not load your account information.",
       "lightningAddressLabel": "Lightning cím"
-    }
+    },
+    "about": "Névjegy",
+    "display": "Megjelenítés",
+    "bitcoinSymbol": "Bitcoin szimbólum",
+    "securityCenter": "Biztonsági központ",
+    "themeAuto": "Automatikus",
+    "themeDark": "Sötét",
+    "themeLight": "Világos",
+    "supportAndCommunity": "Támogatás és közösség",
+    "twitter": "Twitter"
   },
   "NotificationSettingsScreen": {
     "title": "Értesítési beállítások",
@@ -4278,12 +4287,12 @@
     "title": "Ez egy nem letétkezelt fiók",
     "body": "További információért olvasd el blogbejegyzésünket",
     "cta": "Olvasás"
-    },
+  },
   "StaleCloudBundleBulletin": {
     "title": "Frissítsd a felhőben lévő mentést",
     "body": "A vészhelyzeti csomagod a(z) {provider} szolgáltatásban elavult. Készíts újra biztonsági mentést a tárcádról a frissítéshez.",
     "cta": "Mentés újra"
-    },
+  },
   "RecoveryBundleScreen": {
     "noBundleToExport": "Még nincs vészhelyzeti csomag. Az első tranzakciód után jön létre.",
     "exportFailed": "Nem sikerült letölteni a vészhelyzeti csomagot."

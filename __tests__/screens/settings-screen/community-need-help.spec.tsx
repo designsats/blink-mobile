@@ -1,5 +1,6 @@
 import React from "react"
-import { fireEvent, render } from "@testing-library/react-native"
+import { Linking } from "react-native"
+import { act, fireEvent, render } from "@testing-library/react-native"
 import { ThemeProvider } from "@rn-vui/themed"
 
 import theme from "@app/rne-theme/theme"
@@ -63,15 +64,34 @@ describe("NeedHelpSetting", () => {
     mockIsAnonMode = false
   })
 
-  it("opens the contact modal on tap", () => {
+  it("opens a support email on tap", async () => {
+    const openURL = jest.spyOn(Linking, "openURL").mockResolvedValue(true)
     const { getByText } = renderRow()
 
-    fireEvent.press(getByText("Need help? Contact support"))
+    await act(async () => {
+      fireEvent.press(getByText("Need help? Contact support"))
+    })
+
+    expect(openURL).toHaveBeenCalledWith(
+      "mailto:support@blink.sv?subject=subject&body=message",
+    )
+    expect(mockContactModal).toHaveBeenLastCalledWith(
+      expect.objectContaining({ isVisible: false }),
+    )
+    expect(mockPromptEnhancedMode).not.toHaveBeenCalled()
+  })
+
+  it("falls back to the contact modal when no mail app can open it", async () => {
+    jest.spyOn(Linking, "openURL").mockRejectedValue(new Error("no mail app"))
+    const { getByText } = renderRow()
+
+    await act(async () => {
+      fireEvent.press(getByText("Need help? Contact support"))
+    })
 
     expect(mockContactModal).toHaveBeenLastCalledWith(
       expect.objectContaining({ isVisible: true }),
     )
-    expect(mockPromptEnhancedMode).not.toHaveBeenCalled()
   })
 
   it("opens the Enhanced prompt instead of the contact modal in Anon mode", () => {

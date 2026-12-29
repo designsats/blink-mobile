@@ -34,14 +34,9 @@ import { EmailSetting } from "./account/settings/email"
 import { PhoneSetting } from "./account/settings/phone"
 import { SettingsGroup } from "./group"
 import { DefaultWallet } from "./settings/account-default-wallet"
-import { AccountLevelSetting } from "./settings/account-level"
+import { AboutAccountSetting } from "./settings/account-about"
 import { AccountModeSetting } from "./self-custodial/account-mode"
-import { AccountLNAddress } from "./settings/account-ln-address"
-import { PhoneLnAddress } from "./settings/phone-ln-address"
-import { AccountPOS } from "./settings/account-pos"
-import { AccountDonationButton } from "./settings/account-donation-button"
-import { AccountBtcpay } from "./settings/account-btcpay"
-import { AccountWoocommerce } from "./settings/account-woocommerce"
+import { WaysToGetPaidSetting } from "./settings/ways-to-get-paid"
 import { TxLimits } from "./settings/account-tx-limits"
 import { FeeRatesSetting } from "./settings/fee-rates"
 import { ApiAccessSetting } from "./settings/advanced-api-access"
@@ -49,13 +44,11 @@ import { ExportCsvSetting } from "./settings/advanced-export-csv"
 import { ExportLogsSetting } from "./settings/advanced-export-logs"
 import { JoinCommunitySetting } from "./settings/community-join"
 import { NeedHelpSetting } from "./settings/community-need-help"
-import { CurrencySetting } from "./settings/preferences-currency"
+import { DisplaySetting } from "./settings/preferences-display"
 import { LanguageSetting } from "./settings/preferences-language"
-import { ThemeSetting } from "./settings/preferences-theme"
 import { NotificationSetting } from "./settings/sp-notifications"
 import { OnDeviceSecuritySetting } from "./settings/sp-security"
 import { TotpSetting } from "./totp"
-import { AccountStaticQR } from "./settings/account-static-qr"
 import { MoveToNonCustodialSetting } from "./settings/account-move-to-noncustodial"
 import { SwitchAccountSetting } from "./settings/multi-account"
 import { StableBalanceSetting } from "./settings/stable-balance"
@@ -127,41 +120,37 @@ export const SettingsScreen: React.FC = () => {
     ? promptEnhancedMode
     : presentRestrictedRegionModal
 
+  /**
+   * The 2026 layout. Rows the design has no place for yet (account mode, default receive,
+   * Stable Balance, 2FA, view backup phrase, API access, login methods) stay at the end of
+   * the group they fit, so nothing becomes unreachable until each gets its home.
+   */
   const items = {
+    waysToGetPaid: [WaysToGetPaidSetting],
     account: [
-      AccountLevelSetting,
-      AccountModeSetting,
       TxLimits,
       FeeRatesSetting,
-      SwitchAccountSetting,
       MoveToNonCustodialSetting,
-    ],
-    waysToGetPaid: [
-      AccountLNAddress,
-      PhoneLnAddress,
-      AccountPOS,
-      AccountStaticQR,
-      AccountDonationButton,
-      AccountBtcpay,
-      AccountWoocommerce,
-    ],
-    loginMethods: [EmailSetting, PhoneSetting],
-    preferences: [
-      NotificationSetting,
+      AboutAccountSetting,
+      SwitchAccountSetting,
+      AccountModeSetting,
       DefaultWallet,
-      CurrencySetting,
-      LanguageSetting,
-      ThemeSetting,
       StableBalanceSetting,
     ],
+    loginMethods: [EmailSetting, PhoneSetting],
+    preferences: [DisplaySetting, LanguageSetting, NotificationSetting],
     securityAndPrivacy: [
-      TotpSetting,
       OnDeviceSecuritySetting,
-      ViewBackupPhraseSetting,
       BackupWalletSetting,
-      EmergencyBundleSetting,
+      ViewBackupPhraseSetting,
+      TotpSetting,
     ],
-    advanced: [ExportCsvSetting, ExportLogsSetting, ApiAccessSetting],
+    advanced: [
+      EmergencyBundleSetting,
+      ExportCsvSetting,
+      ExportLogsSetting,
+      ApiAccessSetting,
+    ],
     community: [NeedHelpSetting, JoinCommunitySetting],
   }
 
@@ -194,24 +183,24 @@ export const SettingsScreen: React.FC = () => {
     <Screen keyboardShouldPersistTaps="handled">
       <ScrollView contentContainerStyle={styles.outer}>
         {isRestrictedRegion && <RestrictedRegionBanner />}
-        <AccountBanner />
         {shouldShowSettingsBanner && (
           <SettingsCard
             title={LL.BackupNudge.title()}
             description={LL.BackupNudge.settingsWarning()}
             onPress={() => navigation.navigate("selfCustodialBackupMethod")}
-            borderColor="accent"
-            titleColor="accent"
+            borderColor="warning"
+            titleColor="warning"
           />
         )}
+        <AccountBanner />
         {shouldShowTwoFactorBanner && <TwoFactorBanner />}
-        <SettingsGroup name={LL.common.account()} items={items.account} />
         <SettingsGroup
-          name={LL.SettingsScreen.addressScreen()}
+          accessibilityLabel={LL.SettingsScreen.addressScreen()}
           items={items.waysToGetPaid}
           disabled={isWaysToGetPaidDisabled}
           onDisabledPress={onWaysToGetPaidDisabledPress}
         />
+        <SettingsGroup name={LL.common.account()} items={items.account} />
         {isAtLeastLevelOne && !isSelfCustodialMode && (
           <SettingsGroup
             name={LL.AccountScreen.loginMethods()}
@@ -227,7 +216,10 @@ export const SettingsScreen: React.FC = () => {
             self-custodial-only, API access is custodial-only) and SettingsGroup
             collapses when every row returns null. */}
         <SettingsGroup name={LL.common.advanced()} items={items.advanced} />
-        <SettingsGroup name={LL.common.support()} items={items.community} />
+        <SettingsGroup
+          name={LL.SettingsScreen.supportAndCommunity()}
+          items={items.community}
+        />
         <VersionComponent />
       </ScrollView>
     </Screen>
@@ -236,12 +228,11 @@ export const SettingsScreen: React.FC = () => {
 
 const useStyles = makeStyles(({ colors }) => ({
   outer: {
-    marginTop: 5,
-    paddingHorizontal: 12,
+    paddingHorizontal: 20,
     paddingBottom: 20,
     display: "flex",
     flexDirection: "column",
-    rowGap: 18,
+    rowGap: 14,
   },
   // The 48dp box centres the 24dp bell, 12dp in from each edge: the margin and the
   // badge offsets are the old ones less those 12dp, so neither moves.

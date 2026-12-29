@@ -2571,7 +2571,16 @@
       "backupStatusNotCompleted": "Backup not complete",
       "loadError": "Could not load your account information.",
       "lightningAddressLabel": "Lightning-adres"
-    }
+    },
+    "about": "Oor",
+    "display": "Vertoon",
+    "bitcoinSymbol": "Bitcoin-simbool",
+    "securityCenter": "Sekuriteitsentrum",
+    "themeAuto": "Outomaties",
+    "themeDark": "Donker",
+    "themeLight": "Lig",
+    "supportAndCommunity": "Ondersteuning en gemeenskap",
+    "twitter": "Twitter"
   },
   "NotificationSettingsScreen": {
     "title": "Notaverstellings",
@@ -4278,12 +4287,12 @@
     "title": "Hierdie is 'n nie-bewaarrekening",
     "body": "Lees ons blogpos om meer te wete te kom",
     "cta": "Lees"
-    },
+  },
   "StaleCloudBundleBulletin": {
     "title": "Werk jou wolk-rugsteun by",
     "body": "Jou noodbundel in {provider} is verouderd. Rugsteun jou beursie weer om dit by te werk.",
     "cta": "Rugsteun weer"
-    },
+  },
   "RecoveryBundleScreen": {
     "noBundleToExport": "Nog geen noodbundel nie. Dit word ná jou eerste transaksie geskep.",
     "exportFailed": "Kon nie die noodbundel aflaai nie."

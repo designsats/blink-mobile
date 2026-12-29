@@ -16,6 +16,8 @@ type SettingsGroupProps = {
   titleStyle?: StyleProp<TextStyle>
   disabled?: boolean
   onDisabledPress?: () => void
+  /** Names the gate of an untitled group; a titled group is named by its title. */
+  accessibilityLabel?: string
 }
 
 export const SettingsGroup: React.FC<SettingsGroupProps> = ({
@@ -26,6 +28,7 @@ export const SettingsGroup: React.FC<SettingsGroupProps> = ({
   titleStyle,
   disabled = false,
   onDisabledPress,
+  accessibilityLabel = name,
 }) => {
   const styles = useStyles()
   const {
@@ -47,7 +50,7 @@ export const SettingsGroup: React.FC<SettingsGroupProps> = ({
         <DisabledFeature
           disabled={disabled}
           onDisabledPress={onDisabledPress}
-          accessibilityLabel={name}
+          accessibilityLabel={accessibilityLabel}
         >
           {filteredItems.map((Element, index) => {
             const hasDividerBelow = index < filteredItems.length - 1
@@ -70,12 +73,12 @@ export const SettingsGroup: React.FC<SettingsGroupProps> = ({
 }
 
 const useStyles = makeStyles(({ colors }) => ({
-  // Figma section title: Paragraph 14/20. Set here because the caller's titleStyle
+  // Figma section title: Paragraph 14/18. Set here because the caller's titleStyle
   // used to replace the theme's text style whenever it was undefined.
   title: {
     color: colors.textSecondary,
     fontSize: 14,
-    lineHeight: 20,
+    lineHeight: 18,
   },
   groupCard: {
     marginTop: groupTitleGap,
