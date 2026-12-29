@@ -120,7 +120,8 @@ jest.mock("@app/i18n/i18n-react", () => ({
         deleteAccount: () => "Delete account",
         deleteAccountBalanceWarning: () => "You still hold a balance",
         deleteAccountError: ({ email }: { email: string }) => `Write to ${email}`,
-        deleteAccountWarning: () => "This cannot be undone",
+        closeAccountAttentionTitle: () => "Attention",
+        closeAccountWarning: () => "Closing your account is permanent!",
         finalConfirmationAccountDeletionTitle: () => "Are you sure?",
         finalConfirmationAccountDeletionMessage: () => "This is permanent",
         typeDelete: ({ delete: word }: { delete: string }) => `Type ${word}`,
@@ -217,6 +218,22 @@ describe("Delete", () => {
     renderDelete()
 
     expect(screen.queryByText("Delete account")).toBeNull()
+  })
+
+  it("shows the Attention card above the button", () => {
+    renderDelete()
+
+    const texts = screen.root
+      .findAll((node) => typeof node.props.children === "string")
+      .map((node) => node.props.children)
+    const order = [
+      "Attention",
+      "Closing your account is permanent!",
+      "Delete account",
+    ].map((text) => texts.indexOf(text))
+
+    expect(order).not.toContain(-1)
+    expect(order).toEqual([...order].sort((a, b) => a - b))
   })
 
   it("opens the deletion modal straight away on an empty account", async () => {
