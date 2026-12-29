@@ -23,19 +23,17 @@ import { TranslationFunctions } from "@app/i18n/i18n-types"
 import { GateReason } from "@app/types/account"
 import { CARD, toBtcMoneyAmount, toUsdMoneyAmount } from "@app/types/amounts"
 import { testProps } from "@app/utils/testProps"
-import { makeStyles, Text, useTheme } from "@rn-vui/themed"
+import { makeStyles, Text } from "@rn-vui/themed"
 
 import { HiddenBalancePlaceholder } from "@app/components/hidden-balance-placeholder/hidden-balance-placeholder"
-import { GaloyIcon } from "../atomic/galoy-icon"
 import { useNavigation } from "@react-navigation/native"
 import { NativeStackNavigationProp } from "@react-navigation/native-stack"
 import { NotificationBadge } from "@app/components/notification-badge"
 import { RootStackParamList } from "@app/navigation/stack-param-lists"
-import { fonts } from "@app/rne-theme/fonts"
 import { CurrencyPill, useEqualPillWidth } from "../atomic/currency-pill"
 
 /** The skeleton fills the row exactly, so the balances replace it without moving the list. */
-const BALANCE_ROW_HEIGHT = 45
+const BALANCE_ROW_HEIGHT = 58
 
 const Loader = () => {
   const styles = useStyles()
@@ -97,7 +95,6 @@ const unavailableLabelFor = (
 
 type Props = {
   loading: boolean
-  setIsStablesatModalVisible: (value: boolean) => void
   onGatedTap?: () => void
   accounts?: readonly AccountBalance[]
   showBtcNotification?: boolean
@@ -106,7 +103,6 @@ type Props = {
 
 const WalletOverview: React.FC<Props> = ({
   loading,
-  setIsStablesatModalVisible,
   onGatedTap,
   accounts,
   showBtcNotification = false,
@@ -119,7 +115,7 @@ const WalletOverview: React.FC<Props> = ({
   } = useDollarBalanceGate()
   const { isRestrictedRegion } = useRestrictedRegion()
   const isDollarRowUnavailable = isDollarBalanceGated || isRestrictedRegion
-  const { hideAmount, toggleHideAmount } = useHideAmount()
+  const { hideAmount } = useHideAmount()
 
   const { LL } = useI18nContext()
   const unavailableLabel = unavailableLabelFor(
@@ -127,21 +123,15 @@ const WalletOverview: React.FC<Props> = ({
     LL,
   )
   const isAuthed = useIsAuthed()
-  const {
-    theme: { colors },
-  } = useTheme()
   const styles = useStyles()
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>()
 
-  const { formatMoneyAmount, displayCurrency, moneyAmountToDisplayCurrencyString } =
-    useDisplayCurrency()
+  const { formatMoneyAmount } = useDisplayCurrency()
 
-  let btcInDisplayCurrencyFormatted: string | undefined = "$0.00"
-  let usdInDisplayCurrencyFormatted: string | undefined = "$0.00"
+  /** Each row shows its own unit only, sats or dollars, never the display currency. */
   let btcInUnderlyingCurrency: string | undefined = "0 sat"
-  let usdInUnderlyingCurrency: string | undefined = undefined
+  let usdInUnderlyingCurrency: string | undefined = "$0.00"
   let cardBalanceFormatted: string | undefined = undefined
-  let cardInDisplayCurrency: string | undefined = undefined
 
   /** Only supplied wallets make the fallback query unnecessary: a card on its own does
    *  not carry the wallet balances, so it still needs them from the query. */
@@ -166,29 +156,13 @@ const WalletOverview: React.FC<Props> = ({
 
     const usdWalletBalance = toUsdMoneyAmount(usdWallet?.balance ?? NaN)
 
-    btcInDisplayCurrencyFormatted = moneyAmountToDisplayCurrencyString({
-      moneyAmount: btcWalletBalance,
-      isApproximate: true,
-    })
-
-    usdInDisplayCurrencyFormatted = moneyAmountToDisplayCurrencyString({
-      moneyAmount: usdWalletBalance,
-      isApproximate: displayCurrency !== WalletCurrency.Usd,
-    })
-
     btcInUnderlyingCurrency = formatMoneyAmount({ moneyAmount: btcWalletBalance })
-
-    if (displayCurrency !== WalletCurrency.Usd) {
-      usdInUnderlyingCurrency = formatMoneyAmount({ moneyAmount: usdWalletBalance })
-    }
+    usdInUnderlyingCurrency = formatMoneyAmount({ moneyAmount: usdWalletBalance })
   }
 
   if (isCardBalanceKnown) {
-    const cardMoneyAmount = toBtcMoneyAmount(cardBalance)
-    cardBalanceFormatted = formatMoneyAmount({ moneyAmount: cardMoneyAmount })
-    cardInDisplayCurrency = moneyAmountToDisplayCurrencyString({
-      moneyAmount: cardMoneyAmount,
-      isApproximate: true,
+    cardBalanceFormatted = formatMoneyAmount({
+      moneyAmount: toBtcMoneyAmount(cardBalance),
     })
   }
   const isCardBalanceLoading = loading || !isCardBalanceKnown
@@ -220,17 +194,6 @@ const WalletOverview: React.FC<Props> = ({
 
   return (
     <View style={styles.container}>
-      <View style={styles.myAccounts}>
-        <Text type="p1" {...testProps(LL.HomeScreen.myAccounts())}>
-          {LL.HomeScreen.myAccounts()}
-        </Text>
-        <Pressable onPress={toggleHideAmount}>
-          <GaloyIcon name={hideAmount ? "eye-slash" : "eye"} size={24} />
-        </Pressable>
-      </View>
-
-      <View style={[styles.separator, styles.titleSeparator]} />
-
       <Pressable
         onPressIn={() => setPressedBtc(true)}
         onPressOut={() => setPressedBtc(false)}
@@ -258,15 +221,9 @@ const WalletOverview: React.FC<Props> = ({
             <HiddenBalancePlaceholder size="small" />
           ) : (
             <View style={[styles.hideableArea, pressedBtc && styles.pressedOpacity]}>
-              <Text
-                type="p1"
-                bold
-                style={styles.boldBalance}
-                {...testProps("bitcoin-balance")}
-              >
+              <Text bold style={styles.balanceText} {...testProps("bitcoin-balance")}>
                 {btcInUnderlyingCurrency}
               </Text>
-              <Text type="p3">{btcInDisplayCurrencyFormatted}</Text>
             </View>
           )}
         </View>
@@ -299,9 +256,6 @@ const WalletOverview: React.FC<Props> = ({
                 </View>
                 <NotificationBadge visible={showUsdNotification} />
               </View>
-              <Pressable onPress={() => setIsStablesatModalVisible(true)}>
-                <GaloyIcon color={colors.textSecondary} name="question" size={18} />
-              </Pressable>
             </View>
             {isDollarBalanceLoading ? (
               <Loader />
@@ -314,21 +268,13 @@ const WalletOverview: React.FC<Props> = ({
             ) : (
               <View style={[styles.hideableArea, pressedUsd && styles.pressedOpacity]}>
                 {!hideAmount && (
-                  <>
-                    {usdInUnderlyingCurrency ? (
-                      <Text type="p1" bold style={styles.boldBalance}>
-                        {usdInUnderlyingCurrency}
-                      </Text>
-                    ) : null}
-                    <Text
-                      {...testProps("stablesats-balance")}
-                      type={usdInUnderlyingCurrency ? "p3" : "p1"}
-                      bold={!usdInUnderlyingCurrency}
-                      style={!usdInUnderlyingCurrency && styles.boldBalance}
-                    >
-                      {usdInDisplayCurrencyFormatted}
-                    </Text>
-                  </>
+                  <Text
+                    {...testProps("stablesats-balance")}
+                    bold
+                    style={styles.balanceText}
+                  >
+                    {usdInUnderlyingCurrency}
+                  </Text>
                 )}
                 {hideAmount && <HiddenBalancePlaceholder size="small" />}
               </View>
@@ -364,15 +310,9 @@ const WalletOverview: React.FC<Props> = ({
                 <HiddenBalancePlaceholder size="small" />
               ) : (
                 <View style={[styles.hideableArea, pressedCard && styles.pressedOpacity]}>
-                  <Text
-                    type="p1"
-                    bold
-                    style={styles.boldBalance}
-                    {...testProps("card-balance")}
-                  >
+                  <Text bold style={styles.balanceText} {...testProps("card-balance")}>
                     {cardBalanceFormatted}
                   </Text>
-                  <Text type="p3">{cardInDisplayCurrency}</Text>
                 </View>
               )}
             </View>
@@ -386,13 +326,12 @@ const WalletOverview: React.FC<Props> = ({
 export default WalletOverview
 
 const useStyles = makeStyles(({ colors }) => ({
+  // No padding: each row carries its own, so the divider can stop short of the edges.
   container: {
     backgroundColor: colors.surfaceInteractive,
     display: "flex",
     flexDirection: "column",
     borderRadius: radius.default,
-    padding: 12,
-    paddingBottom: 5,
   },
   loaderBackground: {
     color: colors.loaderBackground,
@@ -400,28 +339,19 @@ const useStyles = makeStyles(({ colors }) => ({
   loaderForefound: {
     color: colors.loaderForeground,
   },
-  myAccounts: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
   displayTextView: {
     display: "flex",
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
+    columnGap: 20,
     minHeight: BALANCE_ROW_HEIGHT,
-    marginVertical: 4,
-    marginTop: 5,
+    paddingHorizontal: 14,
   },
   separator: {
     height: 1,
     backgroundColor: colors.neutral,
-    marginVertical: 2,
-  },
-  titleSeparator: {
-    marginTop: 12,
+    marginHorizontal: 14,
   },
   currency: {
     display: "flex",
@@ -442,8 +372,10 @@ const useStyles = makeStyles(({ colors }) => ({
   restrictionLabelText: {
     textAlign: "right",
   },
-  boldBalance: {
-    fontFamily: fonts.bold,
+  balanceText: {
+    fontSize: 15,
+    lineHeight: 22,
+    textAlign: "right",
   },
   loaderContainer: {
     flex: 1,

@@ -15,10 +15,6 @@ import { GaloyIcon, icons } from "@app/components/atomic/galoy-icon"
 import { GaloyIconButton } from "@app/components/atomic/galoy-icon-button"
 import { GaloyPrimaryButton } from "@app/components/atomic/galoy-primary-button"
 import { DisabledFeature } from "@app/components/disabled-feature"
-import {
-  HEADER_ICON_BUTTON_TOUCH_PADDING,
-  headerIconButtonTouchPaddingAbove,
-} from "@app/components/header-no-glass"
 import { BulletinsCard } from "@app/components/notifications/bulletins"
 import { SetDefaultAccountModal } from "@app/components/set-default-account-modal"
 import { StableSatsModal } from "@app/components/stablesats-modal"
@@ -30,10 +26,7 @@ import {
   usePendingReceiveAmount,
   useTotalBalance,
 } from "@app/components/balance-header"
-import { BalanceMode, useBalanceMode } from "@app/hooks/use-balance-mode"
-import { useDisplayCurrency } from "@app/hooks/use-display-currency"
-import { usePriceConversion } from "@app/hooks/use-price-conversion"
-import { CARD, toBtcMoneyAmount, toUsdMoneyAmount } from "@app/types/amounts"
+import { CARD, toUsdMoneyAmount } from "@app/types/amounts"
 import { StableTokenConvertToBtcModal } from "@app/screens/conversion-flow/stable-token-convert-to-btc-modal"
 import { TrialAccountLimitsModal } from "@app/components/upgrade-account-modal"
 import SlideUpHandle from "@app/components/slide-up-handle"
@@ -46,7 +39,7 @@ import { useBadgeSlotContent } from "@app/components/amount-badge"
 import { PendingAmountBadge } from "@app/components/pending-amount-badge"
 
 import { RootStackParamList } from "@app/navigation/stack-param-lists"
-import { useFeatureFlags, useRemoteConfig } from "@app/config/feature-flags-context"
+import { useRemoteConfig } from "@app/config/feature-flags-context"
 import { BackupNudgeBanner } from "@app/components/backup-nudge-banner"
 import { SelfCustodialInfoBulletin } from "@app/components/self-custodial-info-bulletin"
 import { TwoFactorNudgeCard } from "@app/custodial/components/two-factor-nudge-card"
@@ -58,7 +51,6 @@ import { useHideAmount } from "@app/graphql/hide-amount-context"
 import { useIsAuthed } from "@app/graphql/is-authed-context"
 import { useActiveWallet } from "@app/hooks/use-active-wallet"
 import { useAccountRegistry } from "@app/hooks/use-account-registry"
-import { staticSurface } from "@app/rne-theme/surfaces"
 import { useDefaultAccountModalShown } from "@app/hooks/use-default-account-modal-shown"
 import {
   useDollarBalanceGate,
@@ -116,6 +108,8 @@ import { GateReason } from "@app/types/account"
 import { AccountType } from "@app/types/wallet"
 import { useLevel } from "@app/graphql/level-context"
 
+import { TextIconButton } from "./text-icon-button"
+
 const TransactionCountToTriggerSetDefaultAccountModal = 1
 const UPGRADE_MODAL_INITIAL_DELAY_MS = 1500
 /** Floor for conversions without a pool minimum (custodial intraledger always,
@@ -125,6 +119,15 @@ const ANY_POSITIVE_CENT_MINIMUM = 1
  *  area anchored 15pt up); content needs at least that much bottom padding for
  *  the last bulletin to be readable at max scroll. */
 const SCROLL_BOTTOM_CLEARANCE = 100
+
+/** Header price and menu buttons: a 20dp icon in a 32dp circle, in a 58dp touch box. */
+const HEADER_ICON_SIZE = 20
+const HEADER_ICON_CONTAINER = 32
+const HEADER_ICON_TOUCH_PADDING = 13
+
+/** Receive, Scan and Send: a 34dp icon in a 50dp circle. */
+const ACTION_BUTTON_SIZE = 50
+const ACTION_ICON_SIZE = 34
 
 gql`
   query homeAuthed {
@@ -245,14 +248,11 @@ export const HomeScreen: React.FC = () => {
   useSelfCustodialNetworkMismatchToast()
   const {
     refreshWallets: refreshSelfCustodialWallets,
-    isStableBalanceActive,
     lightningAddress: selfCustodialLightningAddress,
     allTransactions: selfCustodialAllTransactions,
   } = useSelfCustodialWallet()
   const { accounts, activeAccount } = useAccountRegistry()
   const hasMultipleAccounts = accounts.length > 1
-  const { stableBalanceEnabled } = useFeatureFlags()
-  const { mode: balanceMode, toggleMode: toggleBalanceMode } = useBalanceMode()
   const { shouldShowBanner, shouldShowModal, dismissBanner, dismissModal } =
     useBackupNudgeState()
   const {
@@ -406,25 +406,13 @@ export const HomeScreen: React.FC = () => {
   }
 
   const {
-    formattedBalance: defaultFormattedBalance,
+    formattedBalance,
     satsBalance,
     isLoading: balanceConversionLoading,
   } = useTotalBalance(accountBalances)
 
   const loading = queryLoading || balanceConversionLoading
   const isTotalBalanceLoading = loading || isCardUnknown || isCardBalanceUnknown
-
-  const showStableBalanceToggle =
-    stableBalanceEnabled && isSelfCustodial && isStableBalanceActive
-
-  const { formatMoneyAmount } = useDisplayCurrency()
-  const { isSatsOnly } = usePriceConversion()
-
-  const isShowingSats = showStableBalanceToggle && balanceMode === BalanceMode.Btc
-
-  const formattedBalance = isShowingSats
-    ? formatMoneyAmount({ moneyAmount: toBtcMoneyAmount(satsBalance) })
-    : defaultFormattedBalance
 
   const accountId = dataAuthed?.me?.defaultAccount?.id
   const levelAccount = dataAuthed?.me?.defaultAccount?.level
@@ -840,6 +828,13 @@ export const HomeScreen: React.FC = () => {
     onDisabledPress?: () => void
   }
 
+  /* Design exception: Scan is a white disc with a dark glyph in both themes. Only its
+   * border follows the theme. */
+  // eslint-disable-next-line no-restricted-properties
+  const scanBackground = colors.staticWhite
+  // eslint-disable-next-line no-restricted-properties
+  const scanIconColor = colors.staticBlack
+
   const buttons: HomeButton[] = [
     {
       title: LL.HomeScreen.receive(),
@@ -849,14 +844,14 @@ export const HomeScreen: React.FC = () => {
       onDisabledPress: receiveBlocked.onDisabledPress,
     },
     {
-      title: LL.HomeScreen.send(),
-      target: "sendBitcoinDestination",
-      icon: "send",
-    },
-    {
       title: LL.HomeScreen.scan(),
       target: "scanningQRCode",
       icon: "qr-code",
+    },
+    {
+      title: LL.HomeScreen.send(),
+      target: "sendBitcoinDestination",
+      icon: "send",
     },
   ]
 
@@ -887,16 +882,6 @@ export const HomeScreen: React.FC = () => {
    *  synchronous. */
   const shouldShowTransferButton =
     passesIosGate && !isTransferRegionPending && (!isTransferGated || isTransferDisabled)
-
-  if (shouldShowTransferButton) {
-    buttons.unshift({
-      title: LL.ConversionDetailsScreen.transfer(),
-      target: "conversionDetails",
-      icon: "transfer",
-      disabled: isTransferDisabled,
-      onDisabledPress: onTransferDisabledPress,
-    })
-  }
 
   const AccountCreationNeededModal = (
     <Modal
@@ -981,65 +966,68 @@ export const HomeScreen: React.FC = () => {
         timezone={migrateNowPrompt.timezone}
         reason={migrateNowPrompt.reason}
       />
-      <View {...testProps("home-header")} style={styles.balanceContainer}>
-        <View {...testProps("home-header-row")} style={styles.header}>
-          <GaloyIconButton
-            onPress={() => navigation.navigate("priceHistory")}
-            size={"medium"}
-            name="graph"
-            iconOnly={true}
-            weight="bold"
-            touchPadding={headerIconButtonTouchPaddingAbove}
-          />
-          <View style={styles.headerTitle}>
-            {!loading && usernameTitle && (
-              <Pressable onPress={canSwitchAccount ? handleSwitchPress : null}>
-                <View style={styles.profileContainer}>
-                  <Text {...testProps("home-username")} type="p2">
-                    {usernameTitle}
-                  </Text>
-                  {canSwitchAccount && <GaloyIcon name={"caret-down"} size={18} />}
-                </View>
-              </Pressable>
-            )}
-          </View>
-          <GaloyIconButton
-            {...testProps("home-settings-button")}
-            onPress={() => navigation.navigate("settings")}
-            size={"medium"}
-            name="menu"
-            iconOnly={true}
-            weight="bold"
-            touchPadding={headerIconButtonTouchPaddingAbove}
-          />
+      <View {...testProps("home-header")} style={styles.header}>
+        {/* Holds its height while the username loads, so the balance below never moves. */}
+        <View style={styles.usernameSlot}>
+          {!loading && usernameTitle && (
+            <Pressable onPress={canSwitchAccount ? handleSwitchPress : null}>
+              <View style={styles.profileContainer}>
+                <Text {...testProps("home-username")} type="p3">
+                  {usernameTitle}
+                </Text>
+                {canSwitchAccount && (
+                  <GaloyIcon name={"caret-down"} size={12} color={colors.textMuted} />
+                )}
+              </View>
+            </Pressable>
+          )}
         </View>
-      </View>
-      <BalanceHeader
-        loading={isTotalBalanceLoading}
-        formattedBalance={formattedBalance}
-        showStableBalanceToggle={showStableBalanceToggle}
-        mode={balanceMode}
-        onModeChange={toggleBalanceMode}
-        isSatsOnly={isSatsOnly}
-      />
-      <View style={styles.badgeSlot}>
-        {badgeSlotContent === "unseen" ? (
-          <UnseenTxAmountBadge
-            key={latestUnseenTxId}
-            amountText={unseenAmountText ?? ""}
-            visible={showUnseenBadge}
-            onPress={handleUnseenBadgePress}
-            isOutgoing={isOutgoing}
-          />
-        ) : badgeSlotContent === "pending" && pendingReceiveAmountText ? (
-          <PendingAmountBadge
-            amountText={`+${pendingReceiveAmountText}`}
-            onPress={openUnclaimedDepositsOnPress}
-            accessibilityLabel={LL.HomeScreen.pendingReceiveBadge({
-              amount: pendingReceiveAmountText,
-            })}
-          />
-        ) : null}
+        <BalanceHeader
+          loading={isTotalBalanceLoading}
+          formattedBalance={formattedBalance}
+        />
+        <View style={styles.badgeSlot}>
+          {badgeSlotContent === "unseen" ? (
+            <UnseenTxAmountBadge
+              key={latestUnseenTxId}
+              amountText={unseenAmountText ?? ""}
+              visible={showUnseenBadge}
+              onPress={handleUnseenBadgePress}
+              isOutgoing={isOutgoing}
+            />
+          ) : badgeSlotContent === "pending" && pendingReceiveAmountText ? (
+            <PendingAmountBadge
+              amountText={`+${pendingReceiveAmountText}`}
+              onPress={openUnclaimedDepositsOnPress}
+              accessibilityLabel={LL.HomeScreen.pendingReceiveBadge({
+                amount: pendingReceiveAmountText,
+              })}
+            />
+          ) : null}
+        </View>
+        {/* Last in the header so they draw over it; their 58dp boxes are the touch area. */}
+        <GaloyIconButton
+          {...testProps("home-price-button")}
+          onPress={() => navigation.navigate("priceHistory")}
+          size={HEADER_ICON_CONTAINER}
+          iconSize={HEADER_ICON_SIZE}
+          name="graph"
+          iconOnly={true}
+          weight="bold"
+          touchPadding={HEADER_ICON_TOUCH_PADDING}
+          style={styles.priceButton}
+        />
+        <GaloyIconButton
+          {...testProps("home-settings-button")}
+          onPress={() => navigation.navigate("settings")}
+          size={HEADER_ICON_CONTAINER}
+          iconSize={HEADER_ICON_SIZE}
+          name="menu"
+          iconOnly={true}
+          weight="bold"
+          touchPadding={HEADER_ICON_TOUCH_PADDING}
+          style={styles.menuButton}
+        />
       </View>
       <ScrollView
         {...testProps("home-screen")}
@@ -1053,39 +1041,68 @@ export const HomeScreen: React.FC = () => {
           />
         }
       >
-        <WalletOverview
-          loading={loading}
-          setIsStablesatModalVisible={setIsStablesatModalVisible}
-          onGatedTap={onGatedDollarTap}
-          accounts={accountBalances}
-          showBtcNotification={isOutgoing ? false : hasUnseenBtcTx}
-          showUsdNotification={isOutgoing ? false : hasUnseenUsdTx}
-        />
-        {homeErrorMessage && <GaloyErrorBox errorMessage={homeErrorMessage} />}
-        {shownCardFailureMessage && (
-          <GaloyErrorBox errorMessage={shownCardFailureMessage} />
-        )}
-        <View style={styles.listItemsContainer}>
-          {buttons.map((item) => (
-            <React.Fragment key={item.icon}>
-              {item.icon === "qr-code" && <View style={styles.actionsSeparator} />}
-              <View style={styles.button}>
+        <View style={styles.accountsAndActions}>
+          <View style={styles.myAccounts}>
+            <View style={styles.myAccountsTopRow}>
+              <Text
+                type="p3"
+                style={styles.myAccountsTitle}
+                {...testProps(LL.HomeScreen.myAccounts())}
+              >
+                {LL.HomeScreen.myAccounts()}
+              </Text>
+              {shouldShowTransferButton && (
                 <DisabledFeature
+                  disabled={isTransferDisabled}
+                  onDisabledPress={onTransferDisabledPress}
+                  accessibilityLabel={LL.ConversionDetailsScreen.transfer()}
+                >
+                  <TextIconButton
+                    title={LL.ConversionDetailsScreen.transfer()}
+                    icon="transfer"
+                    onPress={() => onMenuClick("conversionDetails")}
+                  />
+                </DisabledFeature>
+              )}
+            </View>
+            <WalletOverview
+              loading={loading}
+              onGatedTap={onGatedDollarTap}
+              accounts={accountBalances}
+              showBtcNotification={isOutgoing ? false : hasUnseenBtcTx}
+              showUsdNotification={isOutgoing ? false : hasUnseenUsdTx}
+            />
+          </View>
+          {homeErrorMessage && <GaloyErrorBox errorMessage={homeErrorMessage} />}
+          {shownCardFailureMessage && (
+            <GaloyErrorBox errorMessage={shownCardFailureMessage} />
+          )}
+          <View style={styles.listItemsContainer}>
+            {buttons.map((item) => {
+              const isScan = item.icon === "qr-code"
+              return (
+                <DisabledFeature
+                  key={item.icon}
                   disabled={Boolean(item.disabled)}
                   onDisabledPress={item.onDisabledPress}
                   accessibilityLabel={item.title}
                 >
                   <GaloyIconButton
                     name={item.icon}
-                    size="large"
+                    size={ACTION_BUTTON_SIZE}
+                    iconSize={ACTION_ICON_SIZE}
                     weight="regular"
                     text={item.title}
+                    backgroundColor={isScan ? scanBackground : colors.surfaceInteractive}
+                    color={isScan ? scanIconColor : undefined}
+                    iconContainerStyle={isScan && styles.scanButton}
+                    labelStyle={styles.actionLabel}
                     onPress={() => onMenuClick(item.target)}
                   />
                 </DisabledFeature>
-              </View>
-            </React.Fragment>
-          ))}
+              )
+            })}
+          </View>
         </View>
         {isSelfCustodial && <UnclaimedDepositBanner deposits={deposits} />}
         <NetworkStatusBanner />
@@ -1148,17 +1165,36 @@ const useStyles = makeStyles(({ colors }) => ({
     paddingBottom: SCROLL_BOTTOM_CLEARANCE,
     rowGap: 20,
   },
-  listItemsContainer: {
-    paddingHorizontal: 15,
-    paddingVertical: 15,
-    borderRadius: radius.default,
-    // The band itself isn't a press target; only the icon buttons on it are.
-    ...staticSurface(colors),
-    display: "flex",
+  accountsAndActions: {
+    rowGap: 10,
+  },
+  myAccounts: {
+    rowGap: 8,
+  },
+  myAccountsTopRow: {
     flexDirection: "row",
     justifyContent: "space-between",
-    alignItems: "center",
-    columnGap: 12,
+    alignItems: "flex-end",
+  },
+  myAccountsTitle: {
+    color: colors.textSecondary,
+  },
+  listItemsContainer: {
+    paddingHorizontal: 20,
+    paddingVertical: 5,
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "flex-start",
+    columnGap: 40,
+  },
+  scanButton: {
+    borderWidth: 2,
+    borderColor: colors.neutral,
+  },
+  actionLabel: {
+    marginTop: 10,
+    lineHeight: 13,
+    color: colors.textOnBackground,
   },
   noTransaction: {
     alignItems: "center",
@@ -1202,28 +1238,27 @@ const useStyles = makeStyles(({ colors }) => ({
     borderBottomWidth: 2,
     paddingVertical: 14,
   },
-  button: {
-    maxWidth: "25%",
-    flexGrow: 1,
-    alignItems: "center",
-  },
-  // The price and menu touch boxes grow 7dp up and sideways into the row's margins (no
-  // room is free below them). The icons stay 13dp down (6 + 0 + 7) and the balance at 47dp.
-  balanceContainer: {
-    marginTop: 6,
-    flexDirection: "column",
-    minHeight: 40,
-  },
+  // Username, balance and amount badge stacked 10dp apart. The price and menu buttons
+  // sit on top, their 58dp boxes 2dp and 3dp in from the edges, so the icons line up
+  // with the username.
   header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
+    paddingTop: 16,
+    rowGap: 10,
     alignItems: "center",
-    marginHorizontal: 20 - HEADER_ICON_BUTTON_TOUCH_PADDING,
-    marginTop: 0,
   },
-  // Matches the padding above the icons, so the username stays centred on them.
-  headerTitle: {
-    paddingTop: HEADER_ICON_BUTTON_TOUCH_PADDING,
+  usernameSlot: {
+    minHeight: 24,
+    justifyContent: "center",
+  },
+  priceButton: {
+    position: "absolute",
+    top: 0,
+    left: 2,
+  },
+  menuButton: {
+    position: "absolute",
+    top: 0,
+    right: 3,
   },
   error: {
     alignSelf: "center",
@@ -1232,18 +1267,15 @@ const useStyles = makeStyles(({ colors }) => ({
   profileContainer: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
-  },
-  actionsSeparator: {
-    width: 1,
-    alignSelf: "stretch",
-    backgroundColor: colors.neutral,
+    gap: 5,
+    paddingHorizontal: 14,
+    paddingVertical: 3,
   },
   badgeSlot: {
     // minHeight, not height: at 20pt x the 1.4 font cap the badge's line box
-    // overruns 35pt, and a fixed height clips it (#4120).
-    minHeight: 35,
-    marginVertical: 3,
+    // overruns it, and a fixed height clips it (#4120).
+    minHeight: 24,
+    alignSelf: "stretch",
     justifyContent: "center",
     alignItems: "center",
   },

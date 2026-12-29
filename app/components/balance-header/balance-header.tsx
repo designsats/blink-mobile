@@ -1,16 +1,20 @@
 import * as React from "react"
 import ContentLoader, { Rect } from "react-content-loader/native"
-import { Pressable, TouchableOpacity, View, Text } from "react-native"
+import { TouchableOpacity, View, Text } from "react-native"
 
-import { makeStyles } from "@rn-vui/themed"
+import { makeStyles, useTheme } from "@rn-vui/themed"
 
+import { GaloyIcon } from "@app/components/atomic/galoy-icon"
 import { HiddenBalancePlaceholder } from "@app/components/hidden-balance-placeholder/hidden-balance-placeholder"
 import { useHideAmount } from "@app/graphql/hide-amount-context"
-import { BalanceMode } from "@app/hooks/use-balance-mode"
-import { useI18nContext } from "@app/i18n/i18n-react"
 import { MAX_FONT_SIZE_MULTIPLIER } from "@app/rne-theme/text-scaling"
 import { testProps } from "@app/utils/testProps"
 import { fonts } from "@app/rne-theme/fonts"
+
+/** The eye's box and its gap to the amount. The amount carries the same width on its
+ *  other side, so it stays centred on the screen with the eye beside it. */
+const EYE_BOX = 25
+const EYE_GAP = 5
 
 const Loader = () => {
   const styles = useStyles()
@@ -28,88 +32,61 @@ const Loader = () => {
   )
 }
 
+/** Splits "$2,415.86" into "$2,415" and ".86". The formatter is always en-US, so the
+ *  decimal point is a dot; an amount with no fraction (sats, yen) stays whole. */
+const splitFraction = (formatted: string): [string, string] => {
+  const match = formatted.match(/^(.*\d)(\.\d+.*)$/)
+  return match ? [match[1], match[2]] : [formatted, ""]
+}
+
 type Props = {
   loading: boolean
   formattedBalance?: string
-  showStableBalanceToggle?: boolean
-  mode?: BalanceMode
-  onModeChange?: () => void
-  /** The amount above is in sats because nothing could price it. Said out loud so a
-   *  balance that changes denomination does not read as money changing. */
-  isSatsOnly?: boolean
 }
 
-export const BalanceHeader: React.FC<Props> = ({
-  loading,
-  formattedBalance,
-  showStableBalanceToggle,
-  mode,
-  onModeChange,
-  isSatsOnly = false,
-}) => {
+export const BalanceHeader: React.FC<Props> = ({ loading, formattedBalance }) => {
   const styles = useStyles()
-  const { LL } = useI18nContext()
+  const {
+    theme: { colors },
+  } = useTheme()
 
   const { hideAmount, toggleHideAmount } = useHideAmount()
-  const currentMode = mode ?? BalanceMode.Btc
-
-  const modeLabel =
-    currentMode === BalanceMode.Btc
-      ? LL.StableBalance.balanceLabelBtc()
-      : LL.StableBalance.balanceLabelUsd()
+  const [whole, fraction] = splitFraction(formattedBalance ?? "")
 
   return (
     <View {...testProps("balance-header")} style={styles.balanceHeaderContainer}>
       {hideAmount ? (
         <TouchableOpacity style={styles.balanceWrapper} onPress={toggleHideAmount}>
           <HiddenBalancePlaceholder size="large" />
-        </TouchableOpacity>
-      ) : (
-        <TouchableOpacity onPress={toggleHideAmount}>
-          <View style={styles.amountWrapper}>
-            {loading ? (
-              <Loader />
-            ) : (
-              // One line, shrunk to fit. Android also shrinks against amountWrapper's
-              // fixed height; the line limit keeps that from resting on the height.
-              <Text
-                {...testProps("balance-value")}
-                style={styles.primaryBalanceText}
-                allowFontScaling
-                maxFontSizeMultiplier={MAX_FONT_SIZE_MULTIPLIER}
-                adjustsFontSizeToFit
-                numberOfLines={1}
-              >
-                {formattedBalance}
-              </Text>
-            )}
+          <View style={styles.hiddenEye} pointerEvents="none">
+            <GaloyIcon name="eye-slash" size={25} color={colors.textSecondary} />
           </View>
         </TouchableOpacity>
+      ) : (
+        <TouchableOpacity style={styles.amountWrapper} onPress={toggleHideAmount}>
+          <View style={styles.eye}>
+            <GaloyIcon name="eye" size={20} color={colors.textSecondary} />
+          </View>
+          {loading ? (
+            <Loader />
+          ) : (
+            // One line, shrunk to fit. The line limit keeps Android from resting the
+            // shrink on the wrapper's height.
+            <Text
+              {...testProps("balance-value")}
+              style={styles.primaryBalanceText}
+              allowFontScaling
+              maxFontSizeMultiplier={MAX_FONT_SIZE_MULTIPLIER}
+              adjustsFontSizeToFit
+              numberOfLines={1}
+            >
+              {whole}
+              {fraction ? <Text style={styles.fractionText}>{fraction}</Text> : null}
+            </Text>
+          )}
+          <View style={styles.eyeCounterweight} />
+        </TouchableOpacity>
       )}
-      {isSatsOnly && !hideAmount && !loading ? (
-        <Text
-          maxFontSizeMultiplier={MAX_FONT_SIZE_MULTIPLIER}
-          style={styles.satsOnlyText}
-          {...testProps("balance-rate-notice")}
-        >
-          {LL.SelfCustodialStaleRate.satsOnly()}
-        </Text>
-      ) : null}
-      {showStableBalanceToggle && onModeChange ? (
-        <Pressable
-          onPress={onModeChange}
-          accessibilityRole="button"
-          style={styles.modeToggle}
-          {...testProps("balance-mode-toggle")}
-        >
-          <Text
-            maxFontSizeMultiplier={MAX_FONT_SIZE_MULTIPLIER}
-            style={styles.modeToggleText}
-          >
-            {modeLabel}
-          </Text>
-        </Pressable>
-      ) : null}
     </View>
   )
 }
@@ -120,43 +97,54 @@ const useStyles = makeStyles(({ colors }) => ({
     textAlign: "center",
   },
   balanceWrapper: {
-    height: 48,
+    height: 40,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  hiddenEye: {
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
     justifyContent: "center",
     alignItems: "center",
   },
   amountWrapper: {
-    height: 48,
+    minHeight: 40,
     flexDirection: "row",
     alignItems: "center",
     alignSelf: "center",
+    paddingHorizontal: 20,
+  },
+  // Figma sits the eye 1.5dp below the amount's centre.
+  eye: {
+    width: EYE_BOX,
+    height: EYE_BOX,
+    marginTop: 3,
+    marginRight: EYE_GAP,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  eyeCounterweight: {
+    width: EYE_BOX + EYE_GAP,
   },
   primaryBalanceText: {
-    fontSize: 32,
+    flexShrink: 1,
+    fontSize: 36,
+    lineHeight: 34,
     fontFamily: fonts.bold,
     color: colors.textOnBackground,
+  },
+  fractionText: {
+    fontSize: 20,
+    lineHeight: 34,
+    color: colors.textMuted,
   },
   loaderBackground: {
     color: colors.loaderBackground,
   },
   loaderForefound: {
     color: colors.loaderForeground,
-  },
-  satsOnlyText: {
-    fontFamily: fonts.regular,
-    marginTop: 4,
-    fontSize: 12,
-    textAlign: "center",
-    color: colors.textMuted,
-  },
-  modeToggle: {
-    marginTop: 4,
-    paddingVertical: 2,
-    paddingHorizontal: 8,
-  },
-  modeToggleText: {
-    fontSize: 11,
-    fontFamily: fonts.bold,
-    color: colors.textMuted,
-    letterSpacing: 0.6,
   },
 }))

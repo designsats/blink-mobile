@@ -1935,79 +1935,6 @@ describe("HomeScreen", () => {
 
       expect(queryByLabelText(/^\+/)).toBeNull()
     })
-
-    it("shows the balance mode toggle when SB is enabled and active", async () => {
-      mockFeatureFlagsOverride = {
-        nonCustodialEnabled: true,
-        stableBalanceEnabled: true,
-      }
-
-      const { getByTestId } = render(
-        <ContextForScreen>
-          <HomeScreen />
-        </ContextForScreen>,
-      )
-
-      await waitFor(() => expect(getByTestId("balance-mode-toggle")).toBeTruthy())
-
-      await flushEffects()
-    })
-
-    it("hides the toggle when stableBalanceEnabled flag is off", async () => {
-      mockFeatureFlagsOverride = {
-        nonCustodialEnabled: true,
-        stableBalanceEnabled: false,
-      }
-
-      const { queryByTestId } = render(
-        <ContextForScreen>
-          <HomeScreen />
-        </ContextForScreen>,
-      )
-
-      await flushEffects()
-      expect(queryByTestId("balance-mode-toggle")).toBeNull()
-    })
-
-    it("hides the toggle when Stable Balance is inactive even if flag is on", async () => {
-      mockFeatureFlagsOverride = {
-        nonCustodialEnabled: true,
-        stableBalanceEnabled: true,
-      }
-      mockSelfCustodialWalletOverride = {
-        ...(mockSelfCustodialWalletOverride as Record<string, unknown>),
-        isStableBalanceActive: false,
-      }
-
-      const { queryByTestId } = render(
-        <ContextForScreen>
-          <HomeScreen />
-        </ContextForScreen>,
-      )
-
-      await flushEffects()
-      expect(queryByTestId("balance-mode-toggle")).toBeNull()
-    })
-
-    it("invokes toggleMode when the label is pressed", async () => {
-      mockFeatureFlagsOverride = {
-        nonCustodialEnabled: true,
-        stableBalanceEnabled: true,
-      }
-
-      const { getByTestId } = render(
-        <ContextForScreen>
-          <HomeScreen />
-        </ContextForScreen>,
-      )
-
-      const toggle = await waitFor(() => getByTestId("balance-mode-toggle"))
-      fireEvent.press(toggle)
-
-      expect(mockToggleBalanceMode).toHaveBeenCalledTimes(1)
-
-      await flushEffects()
-    })
   })
 
   describe("BackupNudgeModal focus gating", () => {
@@ -3861,7 +3788,6 @@ describe("HomeScreen layout under font scaling (blink-wip#931)", () => {
     const headerStyle = StyleSheet.flatten(getByTestId("home-header").props.style)
     expect(headerStyle.height).toBeUndefined()
     expect(headerStyle.maxHeight).toBeUndefined()
-    expect(headerStyle.minHeight).toBeGreaterThanOrEqual(40)
   })
 
   it("sizes the header row to its content so it cannot collapse under the min height", async () => {
@@ -3875,13 +3801,13 @@ describe("HomeScreen layout under font scaling (blink-wip#931)", () => {
 
     // flex: 1 gives the row a zero flex-basis, so its content would stop
     // contributing to the auto-height parent and clip again at minHeight.
-    const rowStyle = StyleSheet.flatten(getByTestId("home-header-row").props.style)
+    const rowStyle = StyleSheet.flatten(getByTestId("home-header").props.style)
     expect(rowStyle.flex).toBeUndefined()
   })
 
-  /** The header row has no room under its buttons, so their touch boxes grow up and
-   *  sideways only (48×41dp), into the row's margins, never by a negative margin. */
-  it("gives the price and menu buttons a 48×41dp box with no negative margin", async () => {
+  /** The price and menu buttons are 32dp circles in 58dp touch boxes, pinned 2dp and
+   *  3dp in from the edges, never by a negative margin. */
+  it("gives the price and menu buttons a 58dp box with no negative margin", async () => {
     const { getByTestId } = render(
       <ContextForScreen>
         <HomeScreen />
@@ -3890,15 +3816,14 @@ describe("HomeScreen layout under font scaling (blink-wip#931)", () => {
 
     await flushEffects()
 
-    const row = StyleSheet.flatten(getByTestId("home-header-row").props.style)
-    expect(row).toMatchObject({ marginHorizontal: 13, marginTop: 0 })
-    for (const testID of ["graph", "home-settings-button"]) {
+    for (const testID of ["home-price-button", "home-settings-button"]) {
       const style = StyleSheet.flatten(getByTestId(testID).props.style)
       expect(style).toMatchObject({
-        width: 48,
-        height: 41,
-        paddingTop: 7,
-        paddingBottom: 0,
+        width: 58,
+        height: 58,
+        paddingTop: 13,
+        paddingBottom: 13,
+        top: 0,
       })
       const margins = [
         style.marginTop,

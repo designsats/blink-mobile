@@ -264,7 +264,7 @@ const TOKEN_CORNERS: Record<string, number> = {
   "app/screens/email-login-screen/email-login-initiate.tsx": 1,
   "app/screens/email-registration-screen/email-registration-initiate.tsx": 1,
   "app/screens/galoy-address-screen/address-component.tsx": 1,
-  "app/screens/home-screen/home-screen.tsx": 3,
+  "app/screens/home-screen/home-screen.tsx": 2,
   "app/screens/lightning-address-screen/set-lightning-address-screen.tsx": 1,
   "app/screens/people-screen/circles/circles-card-people-home.tsx": 1,
   "app/screens/people-screen/circles/invite-friends-card.tsx": 1,

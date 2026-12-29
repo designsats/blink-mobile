@@ -10,7 +10,6 @@ import { WalletCurrency } from "@app/graphql/generated"
 import { HideAmountContextProvider } from "@app/graphql/hide-amount-context"
 import { IsAuthedContextProvider } from "@app/graphql/is-authed-context"
 import { AccountBalance, WalletBalance } from "@app/graphql/wallets-utils"
-import { fonts } from "@app/rne-theme/fonts"
 import { GateReason } from "@app/types/account"
 import { CARD } from "@app/types/amounts"
 import { ContextForScreen } from "../../screens/helper"
@@ -110,8 +109,6 @@ const cardAccount: AccountBalance = {
 
 const withCardFixture: readonly AccountBalance[] = [...walletsFixture, cardAccount]
 
-const mockSetStablesatModalVisible = jest.fn()
-
 type RenderOptions = {
   loading?: boolean
   accounts?: readonly AccountBalance[]
@@ -132,12 +129,7 @@ const overviewTree = ({
   <ContextForScreen>
     <IsAuthedContextProvider value={isAuthed}>
       <HideAmountContextProvider value={{ hideAmount, toggleHideAmount }}>
-        <WalletOverview
-          loading={loading}
-          accounts={accounts}
-          setIsStablesatModalVisible={mockSetStablesatModalVisible}
-          onGatedTap={onGatedTap}
-        />
+        <WalletOverview loading={loading} accounts={accounts} onGatedTap={onGatedTap} />
       </HideAmountContextProvider>
     </IsAuthedContextProvider>
   </ContextForScreen>
@@ -173,15 +165,6 @@ describe("WalletOverview", () => {
     mockIsRestricted.mockReturnValue(false)
     mockDisplayCurrency.mockReturnValue("USD")
     mockFallbackWallets = undefined
-  })
-
-  it("draws the Balances title in the regular face, as the design does", async () => {
-    const { getByText } = renderOverview()
-    await flushEffects()
-
-    expect(StyleSheet.flatten(getByText("Balances").props.style)).toMatchObject({
-      fontFamily: fonts.regular,
-    })
   })
 
   describe("Card row", () => {
@@ -389,11 +372,13 @@ describe("WalletOverview", () => {
     })
 
     it("shows the formatted balances by default", async () => {
-      const { getByText, getAllByText } = renderOverview()
+      const { getByText, queryByText } = renderOverview()
       await flushEffects()
 
       expect(getByText("btc-underlying")).toBeTruthy()
-      expect(getAllByText("display-amount").length).toBeGreaterThanOrEqual(1)
+      expect(getByText("usd-underlying")).toBeTruthy()
+      // Each row shows its own unit only, never the display currency.
+      expect(queryByText("display-amount")).toBeNull()
     })
 
     it("keeps showing the amount when the restricted balance is not empty", async () => {
@@ -656,26 +641,6 @@ describe("WalletOverview", () => {
       )
 
       await flushEffects()
-    })
-
-    it("toggles hide amount when the eye icon is pressed", async () => {
-      const toggleHideAmount = jest.fn()
-
-      const { getByTestId } = renderOverview({ toggleHideAmount })
-      await flushEffects()
-
-      fireEvent.press(getByTestId("icon-eye"))
-
-      expect(toggleHideAmount).toHaveBeenCalledTimes(1)
-    })
-
-    it("opens the stablesats modal when the question icon is pressed", async () => {
-      const { getByTestId } = renderOverview()
-      await flushEffects()
-
-      fireEvent.press(getByTestId("icon-question"))
-
-      expect(mockSetStablesatModalVisible).toHaveBeenCalledWith(true)
     })
 
     it("applies the pressed state on press in and press out", async () => {

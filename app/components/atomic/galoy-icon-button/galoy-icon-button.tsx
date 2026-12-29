@@ -4,6 +4,7 @@ import {
   Insets,
   Pressable,
   PressableProps,
+  TextStyle,
   View,
   ViewStyle,
   StyleProp,
@@ -35,6 +36,10 @@ export type GaloyIconButtonProps = {
    *  with their own (positive) margins. It replaces `hitSlop`, which past the parent is
    *  drawn by the touchables inspector but never receives a touch. */
   touchPadding?: number | Insets
+  /** Extra style on the icon's circle, such as a border. Needs a background colour. */
+  iconContainerStyle?: StyleProp<ViewStyle>
+  /** Extra style on the label under the icon. */
+  labelStyle?: StyleProp<TextStyle>
 }
 
 const sizeMapping = {
@@ -75,6 +80,8 @@ export const GaloyIconButton = ({
   loading,
   weight,
   touchPadding,
+  iconContainerStyle,
+  labelStyle,
   ...remainingProps
 }: GaloyIconButtonProps & PressableProps) => {
   const {
@@ -169,11 +176,12 @@ export const GaloyIconButton = ({
                 size={resolvedIconSize}
                 containerSize={isNumericSize ? size : undefined}
                 weight={weight}
+                style={iconContainerStyle}
                 {...resolvedProps}
               />
             )}
             {text && (
-              <Text numberOfLines={1} style={styles.label}>
+              <Text numberOfLines={1} style={[styles.label, labelStyle]}>
                 {text}
               </Text>
             )}
