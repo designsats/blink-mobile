@@ -7,10 +7,7 @@ import LogoLightMode from "@app/assets/logo/blink-logo-light.svg"
 import { useSettingsScreenQuery } from "@app/graphql/generated"
 import { useI18nContext } from "@app/i18n/i18n-react"
 import { PaymentDetailType } from "@app/screens/send-bitcoin-screen/payment-details/index.types"
-import {
-  NoteSection,
-  PaymentDetailsSection,
-} from "@app/screens/send-bitcoin-screen/send-bitcoin-completed-screen"
+import { PaymentDetailsSection } from "@app/screens/send-bitcoin-screen/send-bitcoin-completed-screen"
 import { makeStyles, useTheme } from "@rn-vui/themed"
 
 type TransactionReceiptProps = {
@@ -81,9 +78,9 @@ export const TransactionReceipt = React.forwardRef<ViewShotRef, TransactionRecei
                 destination={isReceive ? ownUsername : counterParty}
                 createdAt={createdAt}
                 paymentType={paymentType}
+                noteMessage={note ?? ""}
                 LL={LL}
               />
-              <NoteSection noteMessage={note ?? ""} LL={LL} />
             </ScrollView>
           </View>
         </View>
