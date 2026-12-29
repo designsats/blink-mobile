@@ -4000,7 +4000,11 @@
         "copy": "Kopiér",
         "continueButton": "Fortsæt",
         "testBackup": "Test din backup",
-        "doNotShare": "Del den ikke med nogen"
+        "doNotShare": "Del den ikke med nogen",
+        "showAsQr": "Vis som QR-kode",
+        "showAsWords": "Vis som ord",
+        "seedQrLabel": "QR-kode til gendannelsesfrase",
+        "seedQrInfo": "Hvis denne QR scannes, importeres dine nøgler på en anden enhed"
       },
       "Confirm": {
         "headerTitle": "Bekræft backup-sætning",

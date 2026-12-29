@@ -4000,7 +4000,11 @@
         "copy": "نسخ",
         "continueButton": "متابعة",
         "testBackup": "اختبر نسختك الاحتياطية",
-        "doNotShare": "لا تشاركها مع أي شخص"
+        "doNotShare": "لا تشاركها مع أي شخص",
+        "showAsQr": "عرض كرمز QR",
+        "showAsWords": "عرض ككلمات",
+        "seedQrLabel": "رمز QR لعبارة النسخ الاحتياطي",
+        "seedQrInfo": "مسح رمز QR هذا يستورد مفاتيحك على جهاز آخر"
       },
       "Confirm": {
         "headerTitle": "تأكيد عبارة النسخ الاحتياطي",

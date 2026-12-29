@@ -3984,7 +3984,7 @@
         "savedConfirm": "저장했습니다",
         "copy": "복사",
         "testBackup": "백업 테스트",
-        "doNotShareWarning": "고객 지원팀을 포함해 누구에게도 보여 주지 마세요"
+        "doNotShare": "고객 지원팀을 포함해 누구에게도 보여 주지 마세요"
       },
       "Confirm": {
         "headerTitle": "백업 문구 확인",

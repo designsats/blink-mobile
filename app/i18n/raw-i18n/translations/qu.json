@@ -4000,7 +4000,11 @@
         "copy": "Kopiyay",
         "continueButton": "Hinaspa",
         "testBackup": "Bakuyniykita pruwaspay",
-        "doNotShare": "Ama pimanpas rakiychu"
+        "doNotShare": "Ama pimanpas rakiychu",
+        "showAsQr": "QR code hina rikuchiy",
+        "showAsWords": "Simikuna hina rikuchiy",
+        "seedQrLabel": "Waqaychana rimaypa QR coden",
+        "seedQrInfo": "Kay QR kaniyqa huk aparatopi llavekunaykita yaykuchin"
       },
       "Confirm": {
         "headerTitle": "Waqaychay rimayta takyachiy",

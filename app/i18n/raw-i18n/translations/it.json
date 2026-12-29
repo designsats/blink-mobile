@@ -4000,7 +4000,11 @@
                 "copy": "Copia",
                 "continueButton": "Continua",
                 "testBackup": "Verifica il tuo backup",
-                "doNotShare": "Non condividerla con nessuno"
+                "doNotShare": "Non condividerla con nessuno",
+                "showAsQr": "Mostra come codice QR",
+                "showAsWords": "Mostra come parole",
+                "seedQrLabel": "Codice QR della frase di recupero",
+                "seedQrInfo": "Scansionando questo QR importi le tue chiavi su un altro dispositivo"
             },
             "Confirm": {
                 "headerTitle": "Conferma frase di backup",

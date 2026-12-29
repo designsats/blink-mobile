@@ -4000,7 +4000,11 @@
         "copy": "Kopírovať",
         "continueButton": "Pokračovať",
         "testBackup": "Otestujte zálohu",
-        "doNotShare": "Nezdieľajte s nikým"
+        "doNotShare": "Nezdieľajte s nikým",
+        "showAsQr": "Zobraziť ako QR kód",
+        "showAsWords": "Zobraziť ako slová",
+        "seedQrLabel": "QR kód záložnej frázy",
+        "seedQrInfo": "Naskenovaním tohto QR sa vaše kľúče importujú do iného zariadenia"
       },
       "Confirm": {
         "headerTitle": "Potvrďte záložnú frázu",

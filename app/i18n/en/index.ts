@@ -4285,6 +4285,10 @@ const en: BaseTranslation = {
         testBackup: "Test your backup",
         // One-line warning card above the words and the SeedQR.
         doNotShare: "Do not share with anyone",
+        showAsQr: "Show as QR code",
+        showAsWords: "Show as words",
+        seedQrLabel: "Backup phrase QR code",
+        seedQrInfo: "Scanning this QR imports your keys on another device",
       },
       Confirm: {
         headerTitle: "Confirm backup phrase",

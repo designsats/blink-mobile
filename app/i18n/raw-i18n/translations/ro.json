@@ -4000,7 +4000,11 @@
         "copy": "Copiază",
         "continueButton": "Continuă",
         "testBackup": "Testează-ți copia de rezervă",
-        "doNotShare": "Nu o împărtăși cu nimeni"
+        "doNotShare": "Nu o împărtăși cu nimeni",
+        "showAsQr": "Afișează ca cod QR",
+        "showAsWords": "Afișează ca cuvinte",
+        "seedQrLabel": "Codul QR al frazei de recuperare",
+        "seedQrInfo": "Scanarea acestui QR îți importă cheile pe alt dispozitiv"
       },
       "Confirm": {
         "headerTitle": "Confirmă fraza de backup",

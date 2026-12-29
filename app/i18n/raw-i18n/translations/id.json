@@ -4000,7 +4000,11 @@
         "copy": "Salin",
         "continueButton": "Lanjutkan",
         "testBackup": "Uji cadanganmu",
-        "doNotShare": "Jangan bagikan kepada siapa pun"
+        "doNotShare": "Jangan bagikan kepada siapa pun",
+        "showAsQr": "Tampilkan sebagai kode QR",
+        "showAsWords": "Tampilkan sebagai kata",
+        "seedQrLabel": "Kode QR frasa cadangan",
+        "seedQrInfo": "Memindai QR ini akan mengimpor kunci Anda di perangkat lain"
       },
       "Confirm": {
         "headerTitle": "Konfirmasi frasa cadangan",

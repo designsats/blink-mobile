@@ -4000,7 +4000,11 @@
                 "copy": "Kopieren",
                 "continueButton": "Weiter",
                 "testBackup": "Sicherung testen",
-                "doNotShare": "Mit niemandem teilen"
+                "doNotShare": "Mit niemandem teilen",
+                "showAsQr": "Als QR-Code anzeigen",
+                "showAsWords": "Als Wörter anzeigen",
+                "seedQrLabel": "QR-Code der Wiederherstellungsphrase",
+                "seedQrInfo": "Wer diesen QR scannt, importiert deine Schlüssel auf ein anderes Gerät"
             },
             "Confirm": {
                 "headerTitle": "Sicherungswörter bestätigen",

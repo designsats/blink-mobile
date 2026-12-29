@@ -4000,7 +4000,11 @@
                 "copy": "コピー",
                 "continueButton": "続行",
                 "testBackup": "バックアップをテスト",
-                "doNotShare": "誰にも共有しないでください"
+                "doNotShare": "誰にも共有しないでください",
+                "showAsQr": "QRコードで表示",
+                "showAsWords": "単語で表示",
+                "seedQrLabel": "リカバリーフレーズのQRコード",
+                "seedQrInfo": "このQRをスキャンすると、別の端末にキーがインポートされます"
             },
             "Confirm": {
                 "headerTitle": "バックアップフレーズの確認",

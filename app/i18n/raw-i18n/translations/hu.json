@@ -4000,7 +4000,11 @@
         "copy": "Másolás",
         "continueButton": "Tovább",
         "testBackup": "Teszteld a biztonsági mentést",
-        "doNotShare": "Ne oszd meg senkivel"
+        "doNotShare": "Ne oszd meg senkivel",
+        "showAsQr": "Megjelenítés QR-kódként",
+        "showAsWords": "Megjelenítés szavakként",
+        "seedQrLabel": "A biztonsági mentési kifejezés QR-kódja",
+        "seedQrInfo": "Ennek a QR-nek a beolvasása egy másik eszközre importálja a kulcsaidat"
       },
       "Confirm": {
         "headerTitle": "Biztonsági mentés megerősítése",

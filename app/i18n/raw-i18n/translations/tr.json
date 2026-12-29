@@ -4000,7 +4000,11 @@
         "copy": "Kopyala",
         "continueButton": "Devam et",
         "testBackup": "Yedeğini test et",
-        "doNotShare": "Kimseyle paylaşma"
+        "doNotShare": "Kimseyle paylaşma",
+        "showAsQr": "QR kod olarak göster",
+        "showAsWords": "Kelimeler olarak göster",
+        "seedQrLabel": "Yedekleme ifadesi QR kodu",
+        "seedQrInfo": "Bu QR'ı taramak anahtarlarını başka bir cihaza aktarır"
       },
       "Confirm": {
         "headerTitle": "Yedekleme ifadesini onayla",
