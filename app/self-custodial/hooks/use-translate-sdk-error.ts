@@ -30,7 +30,7 @@ export const useTranslateSdkError = () => {
         case SelfCustodialErrorCode.AlreadyPaid:
           return LL.SendBitcoinConfirmationScreen.invoiceAlreadyPaid()
         case SelfCustodialErrorCode.EarlierPaymentPending:
-          return LL.SendBitcoinConfirmationScreen.paymentMayStillLand()
+          return LL.SelfCustodialError.earlierPaymentPending()
         default:
           return raw
       }
