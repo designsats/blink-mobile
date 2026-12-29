@@ -9,7 +9,10 @@ import { Text, makeStyles, useTheme } from "@rn-vui/themed"
 import { ScrollView, TouchableWithoutFeedback } from "react-native-gesture-handler"
 
 import { radius } from "@app/rne-theme/radius"
-import { AppUpdate } from "@app/components/app-update/app-update"
+import { AppUpdateModal } from "@app/components/app-update/app-update"
+import { useAppUpdate } from "@app/components/app-update/app-update-prompt-provider"
+import { useAppUpdatePrompt } from "@app/components/app-update/use-app-update-prompt"
+import { useIncomingTransactionSplash } from "@app/screens/receive-bitcoin-screen/incoming-transaction-splash/incoming-transaction-splash-context"
 import { GaloyErrorBox } from "@app/components/atomic/galoy-error-box"
 import { GaloyIcon, icons } from "@app/components/atomic/galoy-icon"
 import { GaloyIconButton } from "@app/components/atomic/galoy-icon-button"
@@ -288,6 +291,9 @@ export const HomeScreen: React.FC = () => {
   } = useAppConfig()
 
   const isFocused = useIsFocused()
+  /** The update prompt goes before every other home prompt: they wait while its app-start
+   *  answer is pending and while the prompt it owes is unanswered. */
+  const { isHolding: isAppUpdateHolding } = useAppUpdate()
 
   const {
     data: dataAuthed,
@@ -589,7 +595,7 @@ export const HomeScreen: React.FC = () => {
     isRestricted: isForcedConversionEligible,
     usdWalletBalance: restrictedUsdWalletBalance,
     minimumBalance: minimumConvertibleBalance,
-    isFocused,
+    isFocused: isFocused && !isAppUpdateHolding,
   })
 
   /** Each account type renders its own convert modal; the guards keep them exclusive
@@ -629,7 +635,10 @@ export const HomeScreen: React.FC = () => {
    *  While the wind-down has not answered, the nudge may still turn out to be due, so
    *  the session start waits for that answer too. */
   const isTwoFactorPromptBlocked =
-    isAnotherHomeModalVisible || migrateNowPrompt.isVisible || migrateNowPrompt.isPending
+    isAppUpdateHolding ||
+    isAnotherHomeModalVisible ||
+    migrateNowPrompt.isVisible ||
+    migrateNowPrompt.isPending
   const { isModalOpen: isTwoFactorModalOpen, promptTier: twoFactorPromptTier } =
     useTwoFactorSessionPrompt({ isBlocked: isTwoFactorPromptBlocked })
   /** The dismissal takes the session start, which is what brings the modal down. */
@@ -645,7 +654,38 @@ export const HomeScreen: React.FC = () => {
     migrateNowPrompt.isVisible &&
     !isAnotherHomeModalVisible &&
     !isTwoFactorModalOpen &&
+    !isAppUpdateHolding &&
     isFocused
+  const isBackupNudgeModalVisible = shouldShowModal && isFocused && !isAppUpdateHolding
+  /** The other prompts wait for the update, so it never waits for one that is due. It
+   *  only waits for what is already on screen, since two native modals cannot present at
+   *  once on iOS: the incoming payment splash, a modal the user opened, one that was up
+   *  before a payment owed the update, and the sanctions block, which an update cannot
+   *  lift. */
+  const { isSplashOnScreen } = useIncomingTransactionSplash()
+  const latestSelfCustodialTransaction = selfCustodialAllTransactions[0]
+  const latestCustodialTransaction = transactionsEdges?.[0]?.node
+  const appUpdatePrompt = useAppUpdatePrompt({
+    isBlocked:
+      isSplashOnScreen ||
+      isAnotherHomeModalVisible ||
+      isTwoFactorModalOpen ||
+      shouldShowMigrateNowPrompt ||
+      isBackupNudgeModalVisible ||
+      setDefaultAccountModalVisible,
+    isFocused,
+    accountId: isSelfCustodial ? activeAccount?.id : accountId,
+    latestTransaction: isSelfCustodial
+      ? latestSelfCustodialTransaction && {
+          id: latestSelfCustodialTransaction.id,
+          createdAt: latestSelfCustodialTransaction.timestamp,
+        }
+      : latestCustodialTransaction && {
+          id: latestCustodialTransaction.id,
+          createdAt: latestCustodialTransaction.createdAt,
+        },
+  })
+  const isAppUpdateModalVisible = appUpdatePrompt.isVisible
 
   /** Every home bulletin in one carousel: the server ones first, newest first, then the
    *  app's own in their former home order. The network status stays outside it. */
@@ -750,6 +790,7 @@ export const HomeScreen: React.FC = () => {
      *  Being a dependency of the focus effect below, this re-arms the timer once the
      *  start is taken, so the upgrade prompt gets its turn afterwards. */
     if (isTwoFactorStartPending) return
+    if (isAppUpdateHolding || isAppUpdateModalVisible) return
     if (!accountId || levelAccount !== AccountLevel.Zero) return
     if (!canShowUpgradeModal || satsBalance <= balanceLimitToTriggerUpgradeModal) return
 
@@ -759,6 +800,8 @@ export const HomeScreen: React.FC = () => {
     isRestrictedRegion,
     isRestrictedRegionEvaluationPending,
     isTwoFactorStartPending,
+    isAppUpdateHolding,
+    isAppUpdateModalVisible,
     accountId,
     levelAccount,
     canShowUpgradeModal,
@@ -1184,7 +1227,6 @@ export const HomeScreen: React.FC = () => {
         </View>
         <NetworkStatusBanner />
         <BulletinCarousel key={carouselKey} items={bulletinItems} />
-        <AppUpdate />
         <SetDefaultAccountModal
           isVisible={setDefaultAccountModalVisible}
           toggleModal={() => {
@@ -1197,11 +1239,18 @@ export const HomeScreen: React.FC = () => {
         bottomOffset={15}
         onAction={() => navigation.navigate("transactionHistory")}
       />
-      <BackupNudgeModal isVisible={shouldShowModal && isFocused} onClose={dismissModal} />
+      <BackupNudgeModal isVisible={isBackupNudgeModalVisible} onClose={dismissModal} />
       <TwoFactorSessionModal
         isVisible={isTwoFactorModalVisible}
         remainingDismissals={twoFactorRemainingDismissals}
         onDismiss={dismissTwoFactorModal}
+      />
+      <AppUpdateModal
+        prompt={appUpdatePrompt.prompt}
+        isVisible={appUpdatePrompt.isVisible}
+        remainingDismissals={appUpdatePrompt.remainingDismissals}
+        onDismiss={appUpdatePrompt.dismiss}
+        onUpdate={appUpdatePrompt.openUpdate}
       />
     </Screen>
   )

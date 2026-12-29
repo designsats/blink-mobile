@@ -27,9 +27,11 @@ import {
   getRemoteConfigObject,
   getRemoteConfigPositiveNumber,
   getRemoteConfigStringList,
+  getRemoteConfigStringObject,
   serializeRemoteConfigDefault,
 } from "@app/utils/remote-config"
 import { withTimeout } from "@app/utils/with-timeout"
+import { APP_STORE_LINK, PLAY_STORE_LINK } from "@app/config/appinfo"
 
 const DeviceAccountEnabledKey = "deviceAccountEnabledRestAuth"
 const BalanceLimitToTriggerUpgradeModalKey = "balanceLimitToTriggerUpgradeModal"
@@ -82,6 +84,7 @@ const CloudBundleStaleAfterMsKey = "cloudBundleStaleAfterMs"
 const DepositFeeWarningMultiplierKey = "depositFeeWarningMultiplier"
 const OnchainDepositMinimumSatsKey = "onchainDepositMinimumSats"
 const IncomingTransactionSplashMinSatsKey = "incomingTransactionSplashMinSats"
+const AppUpdateLinksKey = "appUpdateLinks"
 
 type DeliveryOptionConfig = {
   minDays: number
@@ -93,6 +96,18 @@ type DeliveryOptionConfig = {
  *  is the replacement's, since the first card ships free. */
 type ReplaceCardDeliveryConfig = {
   courier: DeliveryOptionConfig
+}
+
+/** Where the update prompt's Update now goes, by the store that installed the app. */
+export type AppUpdateLinks = {
+  appStore: string
+  playStore: string
+  appGallery: string
+  zapstore: string
+  obtainium: string
+  /** An Android install from no known store, an APK taken from the releases. Also where
+   *  Android goes when the installing store's link does not open. */
+  githubReleases: string
 }
 
 export type FeeRatesConfig = {
@@ -168,6 +183,7 @@ type RemoteConfig = {
   [DepositFeeWarningMultiplierKey]: number
   [OnchainDepositMinimumSatsKey]: number
   [IncomingTransactionSplashMinSatsKey]: number
+  [AppUpdateLinksKey]: AppUpdateLinks
 }
 
 /** Free until the replacement's payment step exists, then raised to its $100 fee. */
@@ -191,6 +207,17 @@ export const defaultFeeRatesConfig: FeeRatesConfig = {
   onchainStandardBps: 60,
   onchainEconomyBps: 40,
   transferBps: 50,
+}
+
+/** The store pages as shipped. A console value replaces a link field by field, so a store
+ *  that moves its listing is followed without a release. */
+export const defaultAppUpdateLinks: AppUpdateLinks = {
+  appStore: APP_STORE_LINK,
+  playStore: PLAY_STORE_LINK,
+  appGallery: "appmarket://details?id=com.galoyapp",
+  zapstore: "https://zapstore.dev/apps/com.galoyapp",
+  obtainium: "obtainium://add/https://github.com/blinkbitcoin/blink-mobile",
+  githubReleases: "https://github.com/blinkbitcoin/blink-mobile/releases/latest",
 }
 
 /** The two-factor tiers as shipped, as the console writes them: 50,000 sats or $50 for
@@ -345,6 +372,7 @@ export const defaultRemoteConfig: RemoteConfig = {
   /** Incoming payments below this many sats get no splash, unless the user set their
    *  own minimum in Settings › Notifications (blink-wip#1897). */
   incomingTransactionSplashMinSats: 100,
+  appUpdateLinks: defaultAppUpdateLinks,
 }
 
 const defaultFeatureFlags: FeatureFlags = {
@@ -382,6 +410,7 @@ const defaultsApplied = Promise.resolve(
       defaultTwoFactorConsoleThresholds,
     ),
     feeRatesConfig: serializeRemoteConfigDefault(defaultFeeRatesConfig),
+    appUpdateLinks: serializeRemoteConfigDefault(defaultAppUpdateLinks),
   }),
 )
 
@@ -841,6 +870,11 @@ const readRemoteConfig = (): RemoteConfig => {
     defaultRemoteConfig.incomingTransactionSplashMinSats,
   )
 
+  const appUpdateLinks = getRemoteConfigStringObject(
+    AppUpdateLinksKey,
+    defaultAppUpdateLinks,
+  )
+
   return {
     deviceAccountEnabledRestAuth,
     balanceLimitToTriggerUpgradeModal,
@@ -892,6 +926,7 @@ const readRemoteConfig = (): RemoteConfig => {
     depositFeeWarningMultiplier,
     onchainDepositMinimumSats,
     incomingTransactionSplashMinSats,
+    appUpdateLinks,
   }
 }
 

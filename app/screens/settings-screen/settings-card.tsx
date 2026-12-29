@@ -17,6 +17,9 @@ type SettingsCardProps = {
   borderColor?: ThemeColor
   iconColor?: ThemeColor
   titleColor?: ThemeColor
+  /** `row` takes the Figma row's measures: a 16 chevron, 14 between the text and it, 10
+   *  on the right and 18 lines with no gap between them. The default keeps the card's. */
+  density?: "card" | "row"
 }
 
 export const SettingsCard: React.FC<SettingsCardProps> = ({
@@ -27,6 +30,7 @@ export const SettingsCard: React.FC<SettingsCardProps> = ({
   borderColor,
   iconColor,
   titleColor,
+  density = "card",
 }) => {
   const {
     theme: { colors },
@@ -36,7 +40,7 @@ export const SettingsCard: React.FC<SettingsCardProps> = ({
   const resolvedIcon = iconColor ? String(colors[iconColor]) : String(colors.textMuted)
   const resolvedTitle = titleColor ? String(colors[titleColor]) : undefined
 
-  const styles = useStyles({ borderColor: resolvedBorder })
+  const styles = useStyles({ borderColor: resolvedBorder, isRow: density === "row" })
 
   return (
     <Pressable style={styles.container} onPress={onPress}>
@@ -54,7 +58,9 @@ export const SettingsCard: React.FC<SettingsCardProps> = ({
   )
 }
 
-const useStyles = makeStyles(({ colors }, { borderColor }: { borderColor?: string }) => ({
+type StyleProps = { borderColor?: string; isRow: boolean }
+
+const useStyles = makeStyles(({ colors }, { borderColor, isRow }: StyleProps) => ({
   container: {
     borderRadius: radius.default,
     backgroundColor: colors.surfaceInteractive,
@@ -71,18 +77,18 @@ const useStyles = makeStyles(({ colors }, { borderColor }: { borderColor?: strin
   },
   textContainer: {
     flex: 1,
-    gap: 2,
+    gap: isRow ? 0 : 2,
   },
   title: {
     fontSize: 14,
     fontFamily: fonts.bold,
-    lineHeight: 20,
+    lineHeight: isRow ? 18 : 20,
     color: colors.textOnBackground,
   },
   description: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    lineHeight: 20,
+    lineHeight: isRow ? 18 : 20,
     color: colors.textOnBackground,
   },
 }))
