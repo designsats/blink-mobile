@@ -2179,7 +2179,7 @@
     "pendingReceiveBadge": "+{amount: string} tergendala",
     "receive": "Terima",
     "send": "Hantar",
-    "title": "Rumah",
+    "title": "Dompet",
     "scan": "Jejak",
     "useLightning": "Kami menggunakan Lightning Network.",
     "myAccounts": "Baki",

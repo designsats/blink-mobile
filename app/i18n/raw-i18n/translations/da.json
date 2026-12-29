@@ -91,7 +91,7 @@
     "removeWalletsFailed": "Nogle tegnebøger kunne ikke fjernes. Prøv igen."
   },
   "PeopleScreen": {
-    "title": "Mennesker",
+    "title": "Kontakter",
     "copy": "Kopier",
     "noContactsTitle": "Ingen kontakter fundet",
     "noContactsYet": "Send eller modtage betaling ved brug af brugernavn og kontakter vil automatisk blive tilføjet her.",
@@ -2179,7 +2179,7 @@
     "pendingReceiveBadge": "+{amount: string} afventende",
     "receive": "Modtag",
     "send": "Send",
-    "title": "Hjem",
+    "title": "Tegnebog",
     "scan": "Scan",
     "useLightning": "Vi bruger Lightning-netværket.",
     "myAccounts": "Saldi",
