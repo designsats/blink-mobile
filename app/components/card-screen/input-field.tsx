@@ -214,7 +214,7 @@ export const InputField: React.FC<InputFieldProps> = ({
         </View>
         {errorBox && validationError ? (
           <View style={styles.errorBoxSpacing}>
-            <GaloyErrorBox errorMessage={validationError} filled={false} />
+            <GaloyErrorBox errorMessage={validationError} />
           </View>
         ) : (
           reserveHelperLine && (

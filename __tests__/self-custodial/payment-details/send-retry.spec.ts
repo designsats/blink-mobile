@@ -2652,6 +2652,9 @@ describe("a send the operator refuses as a repeat of its invoice", () => {
 
     expect(result.errors?.[0].message).toBe(SelfCustodialErrorCode.Generic)
     expect(mockFindSendOfPaymentHash).not.toHaveBeenCalled()
+  })
+})
+
 /** #4504: a BIP-21 QR fixes the amount, but the address takes any amount, so a lost send
  *  to it is told apart from the next one by what each QR asked for. */
 describe("a BIP-21 send with a fixed amount, sent again to the same address", () => {

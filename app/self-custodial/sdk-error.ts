@@ -17,7 +17,8 @@ export const SelfCustodialErrorCode = {
   EarlierPaymentFound: "sc_earlier_payment_found",
   /** Not from the SDK: an earlier send to the destination for the same amount is still
    *  queued, in flight or pending, so nothing was sent this time: a second payment the
-   *  sender most likely did not mean could not be taken back. */
+   *  sender most likely did not mean could not be taken back. Also a send refused as a
+   *  repeat of its invoice while the history holds the earlier send still in flight. */
   EarlierPaymentPending: "sc_earlier_payment_pending",
   /** A send-all quoted again at the slide moved what arrives by the ruled margin since
    *  review, so nothing was sent and review quotes it again (blink-wip#2048 E4). From
@@ -41,9 +42,6 @@ export const SelfCustodialErrorCode = {
   AlreadyAttempted: "sc_already_attempted",
   /** Not from the SDK: refused as a repeat, and the history holds the completed send. */
   AlreadyPaid: "sc_already_paid",
-  /** Not from the SDK: refused as a repeat, and the history holds the send still in
-   *  flight. */
-  EarlierPaymentPending: "sc_earlier_payment_pending",
 } as const
 
 /** Thrown before a send-all goes out when its fresh quote moved since review. */
