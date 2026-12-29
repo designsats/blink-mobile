@@ -3965,13 +3965,15 @@
     },
     "ManualBackup": {
       "Alerts": {
-        "title": "Rahasiakan frasa cadangan Anda!",
-        "check1": "Saya memahami tidak ada yang bisa memulihkan dompet saya jika saya kehilangan frasa ini",
-        "check2": "Saya memahami jika seseorang mendapatkan frasa ini, mereka bisa mencuri semua dana saya.",
-        "check3": "Tidak ada yang meminta informasi ini melalui pesan atau panggilan"
+        "loseMoneyTitle": "Jangan sampai uang Anda hilang",
+        "nextScreenSubtitle": "Di layar berikutnya, Anda akan melihat frasa cadangan Anda",
+        "losingCheck": "Jika frasa ini hilang, uang Anda ikut hilang",
+        "sharingCheck": "Jika dibagikan, seseorang bisa mencuri uang Anda",
+        "showingCheck": "Jika diperlihatkan ke orang lain atau kamera, seseorang bisa mencuri uang Anda"
       },
       "Phrase": {
         "headerTitle": "Frasa cadangan",
+        "yourPhraseTitle": "Frasa cadangan Anda",
         "authDescription": "Autentikasi untuk melihat frasa cadangan Anda",
         "sparkCompatible": "Frasa cadangan ini berfungsi di {sparkCompatibleLink} mana pun",
         "sparkCompatibleLink": "dompet yang kompatibel dengan Spark",
@@ -3981,7 +3983,7 @@
         "copy": "Salin",
         "continueButton": "Lanjutkan",
         "testBackup": "Uji cadanganmu",
-        "doNotShareWarning": "Jangan tunjukkan ini kepada siapa pun, termasuk tim dukungan"
+        "doNotShare": "Jangan bagikan kepada siapa pun"
       },
       "Confirm": {
         "headerTitle": "Konfirmasi frasa cadangan",
@@ -4226,14 +4228,15 @@
     "wrongPassword": "Kata sandi salah. Silakan coba lagi.",
     "pickBackupTitle": "Pilih dompet",
     "pickBackupDescription": "Pilih cadangan untuk dipulihkan",
-    "recognizePhraseTitle": "Apakah Anda mengenali frasa cadangan ini?",
-    "recognizePhraseBody": "Jangan pernah memasukkan kata-kata yang dikirim orang lain kepada Anda.",
     "scanSeedQr": "Pindai SeedQR",
     "seedQrInvalid": "SeedQR ini bukan frasa cadangan yang valid.",
     "seedQrOnly12Words": "Blink hanya memulihkan frasa cadangan 12 kata.",
     "seedQrNotSeedQr": "Ini bukan SeedQR yang valid.",
     "seedQrUnreadable": "Tidak dapat membaca SeedQR ini. Coba lagi.",
-    "seedQrCameraFailed": "Tidak dapat memulai kamera. Coba lagi."
+    "seedQrCameraFailed": "Tidak dapat memulai kamera. Coba lagi.",
+    "alertTitle": "Jangan sampai uang Anda hilang",
+    "alertBody": "Jangan pernah memulihkan dompet dengan frasa cadangan pemberian orang lain",
+    "alertConfirm": "Mengerti"
   },
   "EmergencyRecovery": {
     "outageTitle": "Operator tidak dapat dijangkau",

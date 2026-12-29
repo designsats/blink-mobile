@@ -3965,13 +3965,15 @@
     },
     "ManualBackup": {
       "Alerts": {
-        "title": "Mantén la teva frase de còpia de seguretat en secret!",
-        "check1": "Entenc que ningú pot recuperar la meva cartera si perdo aquesta frase",
-        "check2": "Entenc que si algú obté aquesta frase, pot robar tots els meus fons.",
-        "check3": "Ningú em demana aquesta informació per missatge o trucada"
+        "loseMoneyTitle": "No perdis els teus diners",
+        "nextScreenSubtitle": "A la pantalla següent veuràs la teva frase de còpia de seguretat",
+        "losingCheck": "Si la perds, perds els teus diners",
+        "sharingCheck": "Si la comparteixes, algú et podria robar els diners",
+        "showingCheck": "Si la mostres a una persona o a una càmera, algú et podria robar els diners"
       },
       "Phrase": {
         "headerTitle": "Frase de còpia de seguretat",
+        "yourPhraseTitle": "La teva frase de còpia de seguretat",
         "authDescription": "Confirma la teva identitat per veure la teva frase de còpia de seguretat",
         "sparkCompatible": "Aquesta frase de còpia de seguretat funciona en qualsevol {sparkCompatibleLink}",
         "sparkCompatibleLink": "cartera compatible amb Spark",
@@ -3981,7 +3983,7 @@
         "copy": "Copiar",
         "continueButton": "Continua",
         "testBackup": "Prova la teva còpia de seguretat",
-        "doNotShareWarning": "No ho mostris a ningú, ni tan sols a l'assistència"
+        "doNotShare": "No la comparteixis amb ningú"
       },
       "Confirm": {
         "headerTitle": "Confirma la frase de còpia de seguretat",
@@ -4226,14 +4228,15 @@
     "wrongPassword": "Contrasenya incorrecta. Si us plau, torna-ho a provar.",
     "pickBackupTitle": "Tria una cartera",
     "pickBackupDescription": "Selecciona una còpia de seguretat per restaurar",
-    "recognizePhraseTitle": "Reconeixes aquesta frase de còpia de seguretat?",
-    "recognizePhraseBody": "No introdueixis mai paraules que t'hagi enviat algú altre.",
     "scanSeedQr": "Escaneja el SeedQR",
     "seedQrInvalid": "Aquest SeedQR no és una frase de còpia de seguretat vàlida.",
     "seedQrOnly12Words": "Blink només restaura frases de còpia de seguretat de 12 paraules.",
     "seedQrNotSeedQr": "Això no és un SeedQR vàlid.",
     "seedQrUnreadable": "No s'ha pogut llegir aquest SeedQR. Torna-ho a intentar.",
-    "seedQrCameraFailed": "No s'ha pogut iniciar la càmera. Torna-ho a intentar."
+    "seedQrCameraFailed": "No s'ha pogut iniciar la càmera. Torna-ho a intentar.",
+    "alertTitle": "No perdis els teus diners",
+    "alertBody": "No restauris mai una cartera amb una frase de còpia de seguretat que t'hagi donat algú",
+    "alertConfirm": "Entesos"
   },
   "EmergencyRecovery": {
     "outageTitle": "Operador inaccessible",

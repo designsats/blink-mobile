@@ -3965,13 +3965,15 @@
     },
     "ManualBackup": {
       "Alerts": {
-        "title": "حافظ على سرية عبارة النسخ الاحتياطي!",
-        "check1": "أفهم أنه لا يمكن لأحد استعادة محفظتي إذا فقدت هذه العبارة",
-        "check2": "أفهم أنه إذا حصل شخص ما على هذه العبارة، يمكنه سرقة جميع أموالي.",
-        "check3": "لا أحد يطلب مني هذه المعلومات عبر رسالة أو مكالمة"
+        "loseMoneyTitle": "لا تخسر أموالك",
+        "nextScreenSubtitle": "ستظهر لك عبارة النسخ الاحتياطي في الشاشة التالية",
+        "losingCheck": "فقدانها يعني فقدان أموالك",
+        "sharingCheck": "مشاركتها تعني أن أحدًا قد يسرق أموالك",
+        "showingCheck": "إظهارها لشخص أو لكاميرا يعني أن أحدًا قد يسرق أموالك"
       },
       "Phrase": {
         "headerTitle": "عبارة النسخ الاحتياطي",
+        "yourPhraseTitle": "عبارة النسخ الاحتياطي الخاصة بك",
         "authDescription": "قم بالتحقّق لعرض عبارة النسخ الاحتياطي الخاصة بك",
         "sparkCompatible": "تعمل عبارة النسخ الاحتياطي هذه في أي {sparkCompatibleLink}",
         "sparkCompatibleLink": "محفظة متوافقة مع Spark",
@@ -3981,7 +3983,7 @@
         "copy": "نسخ",
         "continueButton": "متابعة",
         "testBackup": "اختبر نسختك الاحتياطية",
-        "doNotShareWarning": "لا تُظهر هذا لأي شخص بما في ذلك الدعم"
+        "doNotShare": "لا تشاركها مع أي شخص"
       },
       "Confirm": {
         "headerTitle": "تأكيد عبارة النسخ الاحتياطي",
@@ -4226,14 +4228,15 @@
     "wrongPassword": "كلمة مرور غير صحيحة. يرجى المحاولة مرة أخرى.",
     "pickBackupTitle": "اختر محفظة",
     "pickBackupDescription": "اختر نسخة احتياطية للاستعادة",
-    "recognizePhraseTitle": "هل تتعرّف على عبارة النسخ الاحتياطي هذه؟",
-    "recognizePhraseBody": "لا تُدخل أبدًا كلمات أرسلها لك شخص آخر.",
     "scanSeedQr": "مسح SeedQR",
     "seedQrInvalid": "رمز SeedQR هذا ليس عبارة نسخ احتياطي صحيحة.",
     "seedQrOnly12Words": "يستعيد Blink عبارات النسخ الاحتياطي المكونة من 12 كلمة فقط.",
     "seedQrNotSeedQr": "هذا ليس رمز SeedQR صالحًا.",
     "seedQrUnreadable": "تعذّرت قراءة رمز SeedQR هذا. حاول مرة أخرى.",
-    "seedQrCameraFailed": "تعذّر تشغيل الكاميرا. حاول مرة أخرى."
+    "seedQrCameraFailed": "تعذّر تشغيل الكاميرا. حاول مرة أخرى.",
+    "alertTitle": "لا تخسر أموالك",
+    "alertBody": "لا تستعد محفظة أبدًا من عبارة نسخ احتياطي أعطاك إياها شخص آخر",
+    "alertConfirm": "فهمت"
   },
   "EmergencyRecovery": {
     "outageTitle": "تعذّر الوصول إلى المشغّل",

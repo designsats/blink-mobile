@@ -412,6 +412,7 @@ export type RootStackParamList = {
      *  can no longer answer for the custodial account the ticket is about. */
     custodialAccountId?: string
   }
+  selfCustodialRestoreAlert: undefined
   selfCustodialRestorePhrase: {
     step: PhraseStep
     words?: string[]

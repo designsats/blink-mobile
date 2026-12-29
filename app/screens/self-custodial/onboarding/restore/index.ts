@@ -1,4 +1,5 @@
 export { RestorePhraseScreen } from "./restore-phrase-screen"
+export { RestoreAlertScreen } from "./restore-alert-screen"
 export { RestoreMethodScreen } from "./restore-method-screen"
 export { CloudRestoreScreen } from "./cloud-restore-screen"
 export { SeedQrScannerScreen } from "./seed-qr-scanner-screen"

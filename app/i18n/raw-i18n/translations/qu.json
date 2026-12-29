@@ -3965,13 +3965,15 @@
     },
     "ManualBackup": {
       "Alerts": {
-        "title": "Waqaychay backup rimayniykita pakasqata!",
-        "check1": "Riqsini pipas mana atinchu wallitayta kutichiy kay rimayta chinkachiptiy",
-        "check2": "Riqsini pipas kay rimayta tariptinqa, llapan qullqiyta suwanman.",
-        "check3": "Pipas mana kay willakuykunata mañawanchu willaypi utaq waqyaypi"
+        "loseMoneyTitle": "Ama qullqiykita chinkachiychu",
+        "nextScreenSubtitle": "Qatiq pantallapi waqaychana rimayniykita rikunki",
+        "losingCheck": "Chinkachispaqa, qullqiykitam chinkachinki",
+        "sharingCheck": "Rakinakuspaqa, pipas qullqiykita suwanman",
+        "showingCheck": "Runaman utaq kamaraman rikuchispaqa, pipas qullqiykita suwanman"
       },
       "Phrase": {
         "headerTitle": "Waqaychana rimay",
+        "yourPhraseTitle": "Waqaychana rimayniyki",
         "authDescription": "Riqsichikuy waqaychana rimayniykita qhawanaykipaq",
         "sparkCompatible": "Kay waqaychay rimaykunaqa {sparkCompatibleLink} llamkan",
         "sparkCompatibleLink": "Spark wallitakunapi",
@@ -3981,7 +3983,7 @@
         "copy": "Kopiyay",
         "continueButton": "Hinaspa",
         "testBackup": "Bakuyniykita pruwaspay",
-        "doNotShareWarning": "Aman pimanpas rikuchiychu, yanapaqkunamanpas"
+        "doNotShare": "Ama pimanpas rakiychu"
       },
       "Confirm": {
         "headerTitle": "Waqaychay rimayta takyachiy",
@@ -4226,14 +4228,15 @@
     "wrongPassword": "Mana allin contraseña. Watiqmanta ruway.",
     "pickBackupTitle": "Akllay wallet",
     "pickBackupDescription": "Akllay huk waqaychasqa kutichinaykipaq",
-    "recognizePhraseTitle": "¿Kay waqaychana rimaykunata reqsinkichu?",
-    "recognizePhraseBody": "Ama hayk'aqpas hukkuna apachisqan simikunata churaychu.",
     "scanSeedQr": "SeedQR kaniy",
     "seedQrInvalid": "Kay SeedQR manam allin waqaychana rimaychu.",
     "seedQrOnly12Words": "Blink 12 simiyuq waqaychana rimaykunallata kutichin.",
     "seedQrNotSeedQr": "Kayqa manam allin SeedQRchu.",
     "seedQrUnreadable": "Mana atikunchu kay SeedQR ñawiriyta. Wakmanta kallpachakuy.",
-    "seedQrCameraFailed": "Mana atikunchu kamarata qallarichiyta. Wakmanta kallpachakuy."
+    "seedQrCameraFailed": "Mana atikunchu kamarata qallarichiyta. Wakmanta kallpachakuy.",
+    "alertTitle": "Ama qullqiykita chinkachiychu",
+    "alertBody": "Ama hayk'aqpas walletaykita kutichiychu hukpa qusqan waqaychana rimaywan",
+    "alertConfirm": "Allinmi"
   },
   "EmergencyRecovery": {
     "outageTitle": "Operadorwan mana tinkiy atikunchu",

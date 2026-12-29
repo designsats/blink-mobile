@@ -4187,9 +4187,7 @@
     "enterPassword": "암호화 비밀번호를 입력하세요",
     "wrongPassword": "비밀번호가 틀렸습니다. 다시 시도해 주세요.",
     "pickBackupTitle": "지갑 선택",
-    "pickBackupDescription": "복구할 백업을 선택하세요",
-    "recognizePhraseTitle": "직접 만든 백업 문구입니까?",
-    "recognizePhraseBody": "다른 사람이 보낸 단어는 절대 입력하지 마세요."
+    "pickBackupDescription": "복구할 백업을 선택하세요"
   },
   "EmergencyRecovery": {
     "outageTitle": "운영자에 연결할 수 없음",

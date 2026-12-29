@@ -3965,13 +3965,15 @@
     },
     "ManualBackup": {
       "Alerts": {
-        "title": "Yedekleme ifadenizi gizli tutun!",
-        "check1": "Bu ifadeyi kaybedersem kimsenin cüzdanımı kurtaramayacağını anlıyorum",
-        "check2": "Birisi bu ifadeyi ele geçirirse tüm fonlarımı çalabileceğini anlıyorum.",
-        "check3": "Kimse benden bu bilgileri mesaj veya arama yoluyla istemiyor"
+        "loseMoneyTitle": "Paranı kaybetme",
+        "nextScreenSubtitle": "Sonraki ekranda yedekleme ifadeni göreceksin",
+        "losingCheck": "Kaybedersen paranı kaybedersin",
+        "sharingCheck": "Paylaşırsan biri paranı çalabilir",
+        "showingCheck": "Bir kişiye ya da kameraya gösterirsen biri paranı çalabilir"
       },
       "Phrase": {
         "headerTitle": "Yedekleme ifadesi",
+        "yourPhraseTitle": "Yedekleme ifaden",
         "authDescription": "Yedekleme ifadeni görüntülemek için doğrula",
         "sparkCompatible": "Bu yedekleme ifadesi herhangi bir {sparkCompatibleLink} çalışır",
         "sparkCompatibleLink": "Spark uyumlu cüzdanda",
@@ -3981,7 +3983,7 @@
         "copy": "Kopyala",
         "continueButton": "Devam et",
         "testBackup": "Yedeğini test et",
-        "doNotShareWarning": "Bunu destek dahil hiç kimseye gösterme"
+        "doNotShare": "Kimseyle paylaşma"
       },
       "Confirm": {
         "headerTitle": "Yedekleme ifadesini onayla",
@@ -4226,14 +4228,15 @@
     "wrongPassword": "Yanlış parola. Lütfen tekrar deneyin.",
     "pickBackupTitle": "Bir cüzdan seçin",
     "pickBackupDescription": "Geri yüklemek için bir yedek seçin",
-    "recognizePhraseTitle": "Bu yedekleme ifadesini tanıyor musun?",
-    "recognizePhraseBody": "Başka birinin sana gönderdiği kelimeleri asla girme.",
     "scanSeedQr": "SeedQR Tara",
     "seedQrInvalid": "Bu SeedQR geçerli bir yedekleme ifadesi değil.",
     "seedQrOnly12Words": "Blink yalnızca 12 kelimelik yedekleme ifadelerini geri yükler.",
     "seedQrNotSeedQr": "Bu geçerli bir SeedQR değil.",
     "seedQrUnreadable": "Bu SeedQR okunamadı. Tekrar deneyin.",
-    "seedQrCameraFailed": "Kamera başlatılamadı. Tekrar deneyin."
+    "seedQrCameraFailed": "Kamera başlatılamadı. Tekrar deneyin.",
+    "alertTitle": "Paranı kaybetme",
+    "alertBody": "Birinin sana verdiği bir yedekleme ifadesiyle asla cüzdan geri yükleme",
+    "alertConfirm": "Anladım"
   },
   "EmergencyRecovery": {
     "outageTitle": "Operatöre ulaşılamıyor",

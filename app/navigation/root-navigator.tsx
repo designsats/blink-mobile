@@ -175,6 +175,7 @@ import {
 import { ModeSwitchSuccessScreen } from "@app/screens/self-custodial/mode-switch-success-screen"
 import {
   RestoreMethodScreen,
+  RestoreAlertScreen,
   RestorePhraseScreen,
   CloudRestoreScreen,
   OperatorUnreachableScreen,
@@ -1093,7 +1094,7 @@ export const RootStack = () => {
         name="selfCustodialBackupPhrase"
         component={BackupPhraseScreen}
         options={{
-          title: LL.BackupScreen.ManualBackup.Phrase.headerTitle(),
+          title: LL.BackupScreen.ManualBackup.Phrase.yourPhraseTitle(),
         }}
       />
       <RootNavigator.Screen
@@ -1198,6 +1199,11 @@ export const RootStack = () => {
       <RootNavigator.Screen
         name="selfCustodialRestoreMethod"
         component={RestoreMethodScreen}
+        options={{ title: "" }}
+      />
+      <RootNavigator.Screen
+        name="selfCustodialRestoreAlert"
+        component={RestoreAlertScreen}
         options={{ title: "" }}
       />
       <RootNavigator.Screen
