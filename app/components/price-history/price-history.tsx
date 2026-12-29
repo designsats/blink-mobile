@@ -254,7 +254,11 @@ export const PriceHistory = () => {
           onPress={() => setGraphRange(GraphRange.FIVE_YEARS)}
         />
       </View>
-      {error && <GaloyErrorBox errorMessage={error.message} />}
+      {error && (
+        <View style={styles.errorContainer}>
+          <GaloyErrorBox errorMessage={error.message} />
+        </View>
+      )}
     </View>
   )
 }
@@ -332,6 +336,10 @@ const useStyles = makeStyles(({ colors }) => ({
   textView: {
     paddingHorizontal: 16,
     marginBottom: 16,
+  },
+  // The error line has no side padding of its own.
+  errorContainer: {
+    paddingHorizontal: 16,
   },
   // Imported from @rn-vui/base, so the theme's button face does not reach it.
   titleStyle: {

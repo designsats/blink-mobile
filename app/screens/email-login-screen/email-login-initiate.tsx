@@ -159,7 +159,7 @@ export const EmailLoginInitiateScreen: React.FC = () => {
         </View>
         {errorMessage && (
           <View style={styles.errorContainer}>
-            <GaloyErrorBox errorMessage={errorMessage} />
+            <GaloyErrorBox errorMessage={errorMessage} announce />
           </View>
         )}
 

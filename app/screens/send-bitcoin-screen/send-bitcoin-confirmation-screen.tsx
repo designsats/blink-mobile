@@ -833,7 +833,6 @@ const SendBitcoinConfirmationScreen: React.FC<Props> = ({ route }) => {
               {notice ? (
                 <GaloyErrorBox
                   errorMessage={notice.message}
-                  filled={false}
                   centered
                   isWarning={notice.isWarning}
                   announce
