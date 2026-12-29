@@ -706,9 +706,7 @@ describe("ViewBackupPhraseScreen", () => {
     it("switches from the words to the SeedQR and back", async () => {
       const { getByText, queryByText, queryByTestId } = await renderSeedQr()
 
-      expect(
-        getByText(LL.BackupScreen.ManualBackup.Phrase.doNotShare()),
-      ).toBeTruthy()
+      expect(getByText(LL.BackupScreen.ManualBackup.Phrase.doNotShare())).toBeTruthy()
       expect(getByText(LL.BackupScreen.ManualBackup.Phrase.seedQrInfo())).toBeTruthy()
       expect(queryByText(WORDS[0])).toBeNull()
       expect(queryByTestId("backup-phrase-copy")).toBeNull()

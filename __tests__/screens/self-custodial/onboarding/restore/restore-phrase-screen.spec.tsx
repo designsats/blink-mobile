@@ -138,16 +138,18 @@ const renderScreen = () =>
     </ContextForScreen>,
   )
 
-describe("RestorePhraseScreen", () => {
-  beforeEach(() => {
-    jest.clearAllMocks()
-    mockAcquireScreenSecurity.mockReturnValue({
-      ready: Promise.resolve(),
-      release: mockReleaseScreenSecurity,
-    })
-    mockRouteParams = { step: 2, words: [...validStep2Words] }
-    mockUseRestorePhrase.mockReturnValue(defaultHookReturn)
+const resetScreenMocks = () => {
+  jest.clearAllMocks()
+  mockAcquireScreenSecurity.mockReturnValue({
+    ready: Promise.resolve(),
+    release: mockReleaseScreenSecurity,
   })
+  mockRouteParams = { step: 2, words: [...validStep2Words] }
+  mockUseRestorePhrase.mockReturnValue(defaultHookReturn)
+}
+
+describe("RestorePhraseScreen", () => {
+  beforeEach(resetScreenMocks)
 
   /** Deep links and navigation-state rehydration can deliver missing or malformed params;
    *  the screen falls back to step 1 (where a restore starts) instead of throwing into the
@@ -657,63 +659,6 @@ describe("RestorePhraseScreen", () => {
     })
   })
 
-  describe("SeedQR", () => {
-    it("offers Scan SeedQR on step 1 and opens the scanner", async () => {
-      mockRouteParams = { step: 1 }
-      mockUseRestorePhrase.mockReturnValue({ ...defaultHookReturn, isStep1: true })
-
-      const { getByText } = renderScreen()
-      await flushEffects()
-      fireEvent.press(getByText(LL.RestoreScreen.scanSeedQr()))
-
-      expect(mockNavigate).toHaveBeenCalledWith("selfCustodialSeedQrScanner")
-    })
-
-    it("does not offer Scan SeedQR on step 2", async () => {
-      const { queryByText } = renderScreen()
-      await flushEffects()
-
-      expect(mockMnemonicWordInput).toHaveBeenCalled()
-      expect(queryByText(LL.RestoreScreen.scanSeedQr())).toBeNull()
-    })
-
-    it("takes scanned words in as a paste and clears them from the route", async () => {
-      const scannedWords = [
-        ...["abandon", "ability", "able", "about", "above", "absent"],
-        ...["absorb", "abstract", "absurd", "abuse", "access", "accident"],
-      ]
-      const handlePaste = jest.fn(() => true)
-      mockRouteParams = { step: 1, scannedWords }
-      mockUseRestorePhrase.mockReturnValue({
-        ...defaultHookReturn,
-        isStep1: true,
-        handlePaste,
-      })
-
-      renderScreen()
-      await flushEffects()
-
-      expect(mockSetParams).toHaveBeenCalledWith({ scannedWords: undefined })
-      expect(handlePaste).toHaveBeenCalledWith(scannedWords.join(" "))
-    })
-
-    it("pastes nothing when no scan came back", async () => {
-      const handlePaste = jest.fn(() => true)
-      mockRouteParams = { step: 1 }
-      mockUseRestorePhrase.mockReturnValue({
-        ...defaultHookReturn,
-        isStep1: true,
-        handlePaste,
-      })
-
-      renderScreen()
-      await flushEffects()
-
-      expect(handlePaste).not.toHaveBeenCalled()
-      expect(mockSetParams).not.toHaveBeenCalled()
-    })
-  })
-
   it("installs the header Paste button on step 1 and wires it to the clipboard", async () => {
     const handlePasteFromClipboard = jest.fn()
     mockUseRestorePhrase.mockReturnValue({
@@ -918,5 +863,64 @@ describe("RestorePhraseScreen", () => {
         expect.objectContaining({ headerRight: undefined }),
       )
     })
+  })
+})
+
+describe("RestorePhraseScreen SeedQR", () => {
+  beforeEach(resetScreenMocks)
+
+  it("offers Scan SeedQR on step 1 and opens the scanner", async () => {
+    mockRouteParams = { step: 1 }
+    mockUseRestorePhrase.mockReturnValue({ ...defaultHookReturn, isStep1: true })
+
+    const { getByText } = renderScreen()
+    await flushEffects()
+    fireEvent.press(getByText(LL.RestoreScreen.scanSeedQr()))
+
+    expect(mockNavigate).toHaveBeenCalledWith("selfCustodialSeedQrScanner")
+  })
+
+  it("does not offer Scan SeedQR on step 2", async () => {
+    const { queryByText } = renderScreen()
+    await flushEffects()
+
+    expect(mockMnemonicWordInput).toHaveBeenCalled()
+    expect(queryByText(LL.RestoreScreen.scanSeedQr())).toBeNull()
+  })
+
+  it("takes scanned words in as a paste and clears them from the route", async () => {
+    const scannedWords = [
+      ...["abandon", "ability", "able", "about", "above", "absent"],
+      ...["absorb", "abstract", "absurd", "abuse", "access", "accident"],
+    ]
+    const handlePaste = jest.fn(() => true)
+    mockRouteParams = { step: 1, scannedWords }
+    mockUseRestorePhrase.mockReturnValue({
+      ...defaultHookReturn,
+      isStep1: true,
+      handlePaste,
+    })
+
+    renderScreen()
+    await flushEffects()
+
+    expect(mockSetParams).toHaveBeenCalledWith({ scannedWords: undefined })
+    expect(handlePaste).toHaveBeenCalledWith(scannedWords.join(" "))
+  })
+
+  it("pastes nothing when no scan came back", async () => {
+    const handlePaste = jest.fn(() => true)
+    mockRouteParams = { step: 1 }
+    mockUseRestorePhrase.mockReturnValue({
+      ...defaultHookReturn,
+      isStep1: true,
+      handlePaste,
+    })
+
+    renderScreen()
+    await flushEffects()
+
+    expect(handlePaste).not.toHaveBeenCalled()
+    expect(mockSetParams).not.toHaveBeenCalled()
   })
 })
