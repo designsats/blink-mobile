@@ -72,7 +72,8 @@
     "bitcoinTag": "Bitcoin račun za maksimaliste"
   },
   "NoteInput": {
-    "addNote": "Dodaj bilješku"
+    "addNote": "Dodaj bilješku",
+    "clearNote": "Obriši bilješku"
   },
   "AuthenticationScreen": {
     "authenticationDescription": "Autentificirajte se za nastavak",
@@ -2772,18 +2773,33 @@
     "update": "Vaša je aplikacija zastarjela. Prije upotrebe aplikacije potrebno je ažuriranje.\n\nTo se može učiniti iz PlayStorea za Android i Testflighta za iOS"
   },
   "TransactionDetailScreen": {
-    "paid": "Plaćeno za/od",
     "received": "Primili ste",
     "sent": "Poslali ste",
     "sending": "Slanje",
-    "receivingAccount": "Račun primatelj",
-    "sendingAccount": "Račun pošiljatelj",
     "txNotBroadcast": "Vaša transakcija trenutno je na čekanju i bit će emitirana na Bitcoin mrežu za koji trenutak.",
     "momentarily": "uskoro",
     "findingAccount": "Traženje računa za ovu uplatu...",
     "txNotFoundInAccounts": "Ova uplata nije pronađena ni na jednom računu na ovom uređaju. Možda pripada računu koji je odjavljen.",
     "txLoadFailed": "Ovu uplatu nije moguće učitati. Provjerite vezu i pokušajte ponovno.",
-    "switchedForPayment": "Prebačeno na {identifier: string} za prikaz ove uplate"
+    "switchedForPayment": "Prebačeno na {identifier: string} za prikaz ove uplate",
+    "depositFee": "Naknada za polog",
+    "sendFee": "Naknada za slanje",
+    "time": "Vrijeme",
+    "transactionId": "ID transakcije",
+    "hash": "Hash",
+    "blinkInternalId": "Interni Blink ID",
+    "receivedTo": "Primljeno na",
+    "sentFrom": "Poslano s",
+    "addNoteToSelf": "Dodaj osobnu bilješku",
+    "openInExplorer": "Otvori u pregledniku",
+    "openInDecoder": "Otvori u dekoderu",
+    "sparkTransferId": "ID Spark prijenosa",
+    "sender": "Pošiljatelj",
+    "recipient": "Primatelj",
+    "message": "Poruka",
+    "address": "Adresa",
+    "stillPending": "Transakcija je još u tijeku",
+    "failedToSettle": "Ova transakcija nije uspjela"
   },
   "FeeRatesScreen": {
     "title": "Stope naknada",
