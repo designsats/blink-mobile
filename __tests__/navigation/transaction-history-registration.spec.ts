@@ -15,13 +15,29 @@ describe("transaction history registration in root-navigator", () => {
     return navigatorSource.slice(routeIndex, nextRouteIndex)
   }
 
+  it("registers the transactionHistory route", () => {
+    expect(registration("transactionHistory")).toContain(
+      "component={TransactionHistoryScreen}",
+    )
+  })
+
   /** On the native stack, "modal" is an iOS page sheet: it stops short of the top and
-   *  draws a rounded edge over the black screen under it. The history slides up and
-   *  covers the whole screen. */
+   *  draws a rounded edge over the black screen under it. The history covers the whole
+   *  screen. */
   it("opens full screen on iOS, not as a page sheet", () => {
+    expect(registration("transactionHistory")).toContain(
+      'presentation: "fullScreenModal"',
+    )
+  })
+
+  it("uses fade_from_bottom, which closes in 250ms on Android instead of slide_from_bottom's 400ms", () => {
     const options = registration("transactionHistory")
 
-    expect(options).toContain('presentation: "fullScreenModal"')
-    expect(options).toContain('animation: "slide_from_bottom"')
+    expect(options).toContain('animation: "fade_from_bottom"')
+    expect(options).not.toContain('animation: "slide_from_bottom"')
+  })
+
+  it("keeps the swipe disabled", () => {
+    expect(registration("transactionHistory")).toContain("gestureEnabled: false")
   })
 })

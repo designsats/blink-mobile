@@ -2999,7 +2999,7 @@ const en: BaseTranslation = {
     noTransaction: "No transaction to show",
     title: "All transactions",
     recentTransactions: "Recent transactions",
-    transactionHistoryTitle: "Transaction History",
+    transactionHistoryTitle: "Transaction history",
   },
   TransferScreen: {
     title: "Transfer",
@@ -3308,7 +3308,7 @@ const en: BaseTranslation = {
       other: "Days"
     },
     dollar: "Dollar",
-    all: "ALL",
+    all: "All",
     allAccounts: "All accounts",
     some: "Some",
     support: "Support",
